@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import { useAuth } from '@/context/AuthContext';
-import { useDemo } from '@/context/DemoContext';
+import { useAuth } from '@/providers/AuthContext';
+import { useDemo } from '@/providers/DemoContext';
 import { fetchMyPronosticsHistory, type Pronostic } from '@/lib/api/meetings';
 import { computeNewResolved, markResolvedSeen } from '@/lib/pronoResults';
 import { PronoResultsPopup } from '@/components/game/PronoResultsPopup';

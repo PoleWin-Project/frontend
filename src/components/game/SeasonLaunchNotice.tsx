@@ -3,7 +3,7 @@ import { View, Modal, StyleSheet, Pressable, TouchableOpacity } from 'react-nati
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Text } from '@/components/ui/text';
 import { Award, Flag, Trophy, Wrench } from 'lucide-react-native';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 
 const SEEN_KEY = '@polewin/seasonLaunchNoticeSeen';
 

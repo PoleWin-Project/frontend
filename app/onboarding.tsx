@@ -3,7 +3,7 @@ import { View, ScrollView, Pressable, Animated, KeyboardAvoidingView, Platform }
 import { Text } from '@/components/ui/text';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { useRouter } from 'expo-router';
 import { Icon } from '@/components/ui/icon';
 import { ChevronRight, ChevronLeft, Check } from 'lucide-react-native';

@@ -15,7 +15,7 @@ import {
     rewardFor,
     rewardRange,
 } from '@/lib/api/meetings';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 
 interface PredictionCardProps {
     prediction: Prediction;

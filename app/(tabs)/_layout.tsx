@@ -1,4 +1,4 @@
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { PilotAvatar } from '@/components/paddock/PilotAvatar';
 import { Tabs } from 'expo-router';
 import { Home, Newspaper, Trophy, Medal } from 'lucide-react-native';

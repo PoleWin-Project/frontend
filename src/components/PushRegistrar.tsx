@@ -5,7 +5,7 @@ import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { registerPushToken } from '@/lib/api/push';
 
 // Affichage des notifications reçues alors que l'app est au premier plan.

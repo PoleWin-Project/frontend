@@ -4,8 +4,8 @@ import { View, FlatList, TouchableOpacity, ActivityIndicator, RefreshControl } f
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Text } from '@/components/ui/text';
 import { ChevronLeft, MessageCircle, Users, Search } from 'lucide-react-native';
-import { useAuth } from '@/context/AuthContext';
-import { useSocket } from '@/context/SocketContext';
+import { useAuth } from '@/providers/AuthContext';
+import { useSocket } from '@/providers/SocketContext';
 import { fetchConversations, Conversation } from '@/lib/api/dms';
 import { fetchIncomingRequests, FriendRequest, respondToRequest } from '@/lib/api/friends';
 

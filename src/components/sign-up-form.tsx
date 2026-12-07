@@ -3,7 +3,7 @@ import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import * as React from 'react';
 import { Lock, Mail, RefreshCcw, User } from 'lucide-react-native';
 import { Pressable, TextInput, View } from 'react-native';

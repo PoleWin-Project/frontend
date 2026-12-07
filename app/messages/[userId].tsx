@@ -8,8 +8,8 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Text } from '@/components/ui/text';
 import { ChevronLeft, Send } from 'lucide-react-native';
-import { useAuth } from '@/context/AuthContext';
-import { useSocket } from '@/context/SocketContext';
+import { useAuth } from '@/providers/AuthContext';
+import { useSocket } from '@/providers/SocketContext';
 import { fetchMessages, sendDm, DmMessage } from '@/lib/api/dms';
 
 import { API_URL } from '@/lib/config';
