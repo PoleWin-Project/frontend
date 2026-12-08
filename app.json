@@ -62,7 +62,8 @@
         {
           "color": "#E10600"
         }
-      ]
+      ],
+      "./plugins/withPodsDeploymentTarget"
     ],
     "experiments": {
       "typedRoutes": true

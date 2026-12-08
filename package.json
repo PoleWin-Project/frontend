@@ -6,10 +6,9 @@
     "node": ">=26 <27"
   },
   "scripts": {
-    "dev": "expo start",
-    "dev:lan": "expo start --lan",
-    "dev:tunnel": "expo start --tunnel",
-    "dev:clear": "expo start --clear --lan",
+    "dev": "expo start --dev-client",
+    "dev:tunnel": "expo start --dev-client --tunnel",
+    "dev:clear": "expo start --dev-client --clear",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
