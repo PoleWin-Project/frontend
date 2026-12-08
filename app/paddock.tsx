@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/ui/text';
 import { PilotAvatar } from '@/components/paddock/PilotAvatar';
 import { PaddockShopItem } from '@/components/paddock/PaddockShopItem';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { buyCosmetic, equipCosmetic, fetchPaddock, type PaddockCatalog, type PaddockItem, type CosmeticKind } from '@/lib/api/paddock';
 
 const FILTERS: { kind: CosmeticKind | 'all'; label: string }[] = [

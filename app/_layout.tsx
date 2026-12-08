@@ -1,8 +1,8 @@
-import '@/global.css';
+import '../global.css';
 
-import { AuthProvider } from '@/context/AuthContext';
-import { SocketProvider } from '@/context/SocketContext';
-import { DemoProvider } from '@/context/DemoContext';
+import { AuthProvider } from '@/providers/AuthContext';
+import { SocketProvider } from '@/providers/SocketContext';
+import { DemoProvider } from '@/providers/DemoContext';
 import { NAV_THEME } from '@/lib/theme';
 import { ThemeProvider } from '@react-navigation/native';
 import { PortalHost } from '@rn-primitives/portal';
@@ -20,7 +20,7 @@ export {
   ErrorBoundary,
 } from 'expo-router';
 
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { useSegments, useRouter } from 'expo-router';
 import { PushRegistrar } from '@/components/PushRegistrar';
 import { PronoResultsNotifier } from '@/components/game/PronoResultsNotifier';

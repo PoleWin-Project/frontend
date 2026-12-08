@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { MessageCircle, Send } from 'lucide-react-native';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { fetchSessionChatChannel, fetchMessages, sendMessage, ChatMessage, ChatChannel } from '@/lib/api/chat';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

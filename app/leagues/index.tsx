@@ -17,7 +17,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Text } from '@/components/ui/text';
 import { F1LeagueHero } from '@/components/leagues/F1LeagueHero';
 import { LeagueCard } from '@/components/leagues/LeagueCard';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { createLeague, fetchMyLeagues, joinLeague, LeagueApiError, type LeagueScoringMode, type LeagueSummary } from '@/lib/api/leagues';
 
 type FormMode = 'create' | 'join' | null;

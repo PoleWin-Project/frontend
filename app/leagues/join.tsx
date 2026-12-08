@@ -5,7 +5,7 @@ import Animated, { FadeInDown, FadeInUp, ZoomIn } from 'react-native-reanimated'
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Check, ChevronLeft, Flag, ShieldCheck } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { joinLeague, LeagueApiError } from '@/lib/api/leagues';
 
 export default function JoinLeagueScreen() {

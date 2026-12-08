@@ -33,7 +33,7 @@ import {
 import { Text } from '@/components/ui/text';
 import { LeagueMemberRow } from '@/components/leagues/LeagueMemberRow';
 import { leagueAccent } from '@/components/leagues/LeagueCard';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import {
   deleteLeague,
   fetchLeague,

@@ -15,7 +15,7 @@ import {
     fetchGlobalLeaderboard, fetchMyRank,
     PlayerRank, MyRank, LeaderboardSort,
 } from '@/lib/api/leaderboard';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 

@@ -34,7 +34,7 @@ pipeline {
                         sonarsource/sonar-scanner-cli:latest \
                         sonar-scanner \
                             -Dsonar.projectKey=polewin-frontend \
-                            -Dsonar.sources=app,components,lib,assets \
+                            -Dsonar.sources=app,src,assets \
                             -Dsonar.inclusions=**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.css,**/*.scss,**/*.mdx \
                             -Dsonar.exclusions=**/node_modules/**,**/.expo/**,**/coverage/**,**/.git/**,**/dist/**,**/*.min.js \
                             -Dsonar.typescript.tsconfigPath=tsconfig.sonar.json \
