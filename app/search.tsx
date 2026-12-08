@@ -7,7 +7,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Text } from '@/components/ui/text';
 import { ChevronLeft, Search, X, Trophy, UserPlus, UserCheck, Clock } from 'lucide-react-native';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { searchUsers, SearchUser } from '@/lib/api/users';
 import { fetchFriendStatus, sendFriendRequest, FriendStatus } from '@/lib/api/friends';
 

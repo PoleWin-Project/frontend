@@ -14,8 +14,8 @@ import { NewsCard } from '@/components/news/NewsCard';
 import { NextSessionWidget } from '@/components/calendar/NextSessionWidget';
 import { QuickStats } from '@/components/home/QuickStats';
 import { F1Loader } from '@/components/ui/F1Loader';
-import { useAuth } from '@/context/AuthContext';
-import { useSocket } from '@/context/SocketContext';
+import { useAuth } from '@/providers/AuthContext';
+import { useSocket } from '@/providers/SocketContext';
 import { PitStopWidget } from '@/components/home/PitStopWidget';
 import { WeeklyChallenges } from '@/components/game/WeeklyChallenges';
 import { fetchUnreadCount } from '@/lib/api/dms';
@@ -23,11 +23,6 @@ import { fetchIncomingRequests } from '@/lib/api/friends';
 import { TourGuideZone } from 'rn-tourguide';
 import { useScreenTour } from '@/hooks/usePoleWinTour';
 import { tourStep } from '@/lib/onboarding';
-
-const LOGO = {
-  light: require('@/assets/images/react-native-reusables-light.png'),
-  dark: require('@/assets/images/react-native-reusables-dark.png'),
-};
 
 const IMAGE_STYLE: ImageStyle = {
   height: 76,

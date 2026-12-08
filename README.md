@@ -1,73 +1,42 @@
-# Minimal Template
+# Polewin : frontend
 
-This is a [React Native](https://reactnative.dev/) project built with [Expo](https://expo.dev/) and [React Native Reusables](https://reactnativereusables.com).
+App mobile de Polewin, pronostics F1. Expo, React Native, Expo Router, NativeWind, TypeScript.
 
-It was initialized using the following command:
+Ce repo fait partie du projet Polewin. Pour installer tout le projet, voir le
+[README du repo PoleWin](https://github.com/PoleWin-Project/PoleWin) et son `setup.sh`.
 
-```bash
-npx @react-native-reusables/cli@latest init -t .
-```
+## Lancer en local
 
-## Getting Started
+On n'utilise pas Expo Go. L'app tourne dans une **app de dev**, compilée une fois,
+puis le code se recharge à chaque sauvegarde.
 
-To run the development server:
-
-```bash
-    npm run dev
-    # or
-    yarn dev
-    # or
-    pnpm dev
-    # or
-    bun dev
-```
-
-This will start the Expo Dev Server. Open the app in:
-
-- **iOS**: press `i` to launch in the iOS simulator _(Mac only)_
-- **Android**: press `a` to launch in the Android emulator
-- **Web**: press `w` to run in a browser
-
-You can also scan the QR code using the [Expo Go](https://expo.dev/go) app on your device. This project fully supports running in Expo Go for quick testing on physical devices.
-
-## Adding components
-
-You can add more reusable components using the CLI:
+Prérequis : Node 26. Xcode pour iOS, Mac seulement. Android Studio pour Android.
 
 ```bash
-npx react-native-reusables/cli@latest add [...components]
+cp .env.example .env     # puis renseigner les identifiants Google
+npm run ios              # compile et installe l'app de dev sur iOS, une fois
+npm run android          # pareil sur Android
+npm run dev              # ensuite, au quotidien
 ```
 
-> e.g. `npx react-native-reusables/cli@latest add input textarea`
+Le back doit tourner : voir le repo `backend`. Son URL est détectée toute seule,
+voir `src/lib/config.ts`.
 
-If you don't specify any component names, you'll be prompted to select which components to add interactively. Use the `--all` flag to install all available components at once.
+Si le téléphone ne voit pas le PC, par exemple sur le wifi de l'école :
+Android en USB, ou `npm run dev:tunnel`.
 
-## Project Features
+## Commandes
 
-- ⚛️ Built with [Expo Router](https://expo.dev/router)
-- 🎨 Styled with [Tailwind CSS](https://tailwindcss.com/) via [Nativewind](https://www.nativewind.dev/)
-- 📦 UI powered by [React Native Reusables](https://github.com/founded-labs/react-native-reusables)
-- 🚀 New Architecture enabled
-- 🔥 Edge to Edge enabled
-- 📱 Runs on iOS, Android, and Web
+```bash
+npm run dev                # Metro pour l'app de dev
+npm run dev:clear          # pareil, cache vidé
+npx tsc --noEmit           # types
+npx expo install --check   # versions des paquets Expo
+```
 
-## Learn More
+Un paquet s'ajoute avec `npx expo install`, jamais `npm install` seul.
 
-To dive deeper into the technologies used:
+## Règles
 
-- [React Native Docs](https://reactnative.dev/docs/getting-started)
-- [Expo Docs](https://docs.expo.dev/)
-- [Nativewind Docs](https://www.nativewind.dev/)
-- [React Native Reusables](https://reactnativereusables.com)
-
-## Deploy with EAS
-
-The easiest way to deploy your app is with [Expo Application Services (EAS)](https://expo.dev/eas).
-
-- [EAS Build](https://docs.expo.dev/build/introduction/)
-- [EAS Updates](https://docs.expo.dev/eas-update/introduction/)
-- [EAS Submit](https://docs.expo.dev/submit/introduction/)
-
----
-
-If you enjoy using React Native Reusables, please consider giving it a ⭐ on [GitHub](https://github.com/founded-labs/react-native-reusables). Your support means a lot!
+- [`AGENTS.md`](AGENTS.md) : arborescence, écrans, style, sécurité. Lu par les agents IA.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) : branches, commits, PR.

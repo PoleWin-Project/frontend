@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Trophy } from 'lucide-react-native';
 import { fetchDrivers, Driver } from '@/lib/api/meetings';
-import { useDemo, DEMO_SESSION_KEY, DEMO_REWARD_POINTS } from '@/context/DemoContext';
+import { useDemo, DEMO_SESSION_KEY, DEMO_REWARD_POINTS } from '@/providers/DemoContext';
 
 /**
  * Carte de pronostic du mode démo (replay Monaco 2024). Même modèle que le vrai

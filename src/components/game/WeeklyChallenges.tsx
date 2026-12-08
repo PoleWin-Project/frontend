@@ -3,7 +3,7 @@ import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Flag, Check, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/providers/AuthContext';
 import { claimWeeklyChallenge, fetchWeeklyChallenges, type WeeklyChallenges as ChallengeList } from '@/lib/api/challenges';
 
 export function WeeklyChallenges({ refreshKey = 0 }: { refreshKey?: number }) {

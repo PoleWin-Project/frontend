@@ -3,7 +3,7 @@ import { View, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { useRouter } from 'expo-router';
 import { Zap, Flag, X, Clock } from 'lucide-react-native';
-import { useDemo, DEMO_SESSION_KEY, DEMO_RACE_DURATION_SEC, DEMO_PRE_RACE_SEC, DEMO_REWARD_POINTS } from '@/context/DemoContext';
+import { useDemo, DEMO_SESSION_KEY, DEMO_RACE_DURATION_SEC, DEMO_PRE_RACE_SEC, DEMO_REWARD_POINTS } from '@/providers/DemoContext';
 
 function formatCountdown(secs: number): string {
     const m = Math.floor(secs / 60);

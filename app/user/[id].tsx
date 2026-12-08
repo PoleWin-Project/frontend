@@ -12,8 +12,8 @@ import {
     ChevronLeft, Trophy, UserPlus, UserCheck,
     MessageCircle, UserX, Clock, Flag, Zap, Star, Users, Calendar,
 } from 'lucide-react-native';
-import { useAuth } from '@/context/AuthContext';
-import { useSocket } from '@/context/SocketContext';
+import { useAuth } from '@/providers/AuthContext';
+import { useSocket } from '@/providers/SocketContext';
 import {
     fetchFriendStatus, sendFriendRequest, cancelRequest,
     respondToRequest, unfriend, FriendStatus,
