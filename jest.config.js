@@ -7,5 +7,9 @@ module.exports = {
     '^@/assets/(.*)$': '<rootDir>/assets/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/ios/', '/android/', '/dist/', '/.expo/'],
+  // Liste recommandée par Expo, plus les bibliothèques de l'app livrées en JSX non compilé.
+  transformIgnorePatterns: [
+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|@rn-primitives/.*|nativewind|react-native-css-interop|lucide-react-native)',
+  ],
+  testPathIgnorePatterns:['/node_modules/', '/ios/', '/android/', '/dist/', '/.expo/'],
 };
