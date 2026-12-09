@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
+import { GoogleLogo } from '@/components/ui/google-logo';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { useAuth } from '@/providers/AuthContext';
@@ -24,7 +25,6 @@ type AuthMode = 'login' | 'register';
 const CAR_IMAGE_URI =
   require('@/assets/images/auth/f1-car.png');
 
-const GOOGLE_LOGO_URI = 'https://img.clerk.com/static/google.png?width=160';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_SPECIAL_CHAR_REGEX = /[^A-Za-z0-9]/;
 
@@ -540,11 +540,7 @@ export function SignInForm() {
                 variant="outline"
                 className="h-12 rounded-xl border border-white/70 bg-black"
                 onPress={onGooglePress}>
-                <Image
-                  source={{ uri: GOOGLE_LOGO_URI }}
-                  className="h-5 w-5"
-                  resizeMode="contain"
-                />
+                <GoogleLogo size={20} />
                 <Text className="text-base font-semibold text-white">Continuer avec Google</Text>
               </Button>
 

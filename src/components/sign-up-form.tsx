@@ -5,6 +5,8 @@ import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { useAuth } from '@/providers/AuthContext';
 import * as React from 'react';
+import { AppleLogo } from '@/components/ui/apple-logo';
+import { GoogleLogo } from '@/components/ui/google-logo';
 import { Lock, Mail, RefreshCcw, User } from 'lucide-react-native';
 import { Pressable, TextInput, View } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
@@ -291,6 +293,7 @@ export function SignUpForm({ onSuccess, onSignInPress }: SignUpFormProps) {
               variant="outline"
               className="h-14 rounded-xl border-white/70 bg-transparent"
               onPress={onGooglePress}>
+              <GoogleLogo size={20} />
               <Text className="text-lg text-white">Continuer avec Google</Text>
             </Button>
 
@@ -298,6 +301,7 @@ export function SignUpForm({ onSuccess, onSignInPress }: SignUpFormProps) {
               variant="outline"
               className="h-14 rounded-xl border-white/70 bg-transparent"
               onPress={onApplePress}>
+              <AppleLogo size={20} />
               <Text className="text-lg text-white">Continuer avec Apple</Text>
             </Button>
           </View>
