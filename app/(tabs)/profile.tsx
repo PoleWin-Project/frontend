@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
     garageValue: { color: '#fff', fontSize: 15, fontWeight: '800' },
     garageHint: { color: 'rgba(255,255,255,0.45)', fontSize: 11, marginTop: 2 },
     statCard: {
-        width: '30.5%', backgroundColor: '#0c0c0f',
+        flexBasis: '30%', flexGrow: 1, backgroundColor: '#0c0c0f',
         borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)',
         borderRadius: 18, padding: 14, gap: 4, alignItems: 'flex-start',
     },

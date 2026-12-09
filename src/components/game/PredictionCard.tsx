@@ -196,7 +196,7 @@ export function PredictionCard({ prediction, initialPronostic, drivers, onRefres
         : 'Points de championnat si correct';
 
     return (
-        <Card className="border-border/40 shadow-sm bg-card/80 overflow-hidden">
+        <Card className="border-border/40 shadow-sm bg-card/80 overflow-hidden pt-0">
             <View className={`h-1 w-full ${isLocked ? 'bg-muted' : 'bg-primary'}`} />
             <CardHeader className="flex-row items-center justify-between pb-2">
                 <View className="flex-1">

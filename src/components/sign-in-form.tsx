@@ -337,7 +337,7 @@ export function SignInForm() {
   return (
     <View
       className={`overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0f] shadow-xl shadow-black/50 ${isRegister ? 'p-4' : 'p-5'}`}>
-      <View pointerEvents="none" className="absolute inset-0">
+      <View pointerEvents="none" className="absolute inset-x-0 top-0 h-24 overflow-hidden" style={{ zIndex: 0 }}>
         <Animated.View
           className="absolute top-10 h-px w-28 bg-[#ef1f14]/35"
           style={{ transform: [{ translateX: speedLineForwardX }] }}
@@ -347,27 +347,27 @@ export function SignInForm() {
           style={{ transform: [{ translateX: speedLineForwardX }] }}
         />
         <Animated.View
-          className="absolute top-28 h-px w-24 bg-white/20"
+          className="absolute top-[72px] h-px w-24 bg-white/20"
           style={{ transform: [{ translateX: speedLineBackwardX }] }}
         />
         <Animated.View
-          className="absolute bottom-28 h-px w-32 bg-[#ef1f14]/30"
+          className="absolute top-[56px] h-px w-32 bg-[#ef1f14]/30"
           style={{ transform: [{ translateX: speedLineForwardX }] }}
         />
         <Animated.View
-          className="absolute bottom-16 h-px w-20 bg-white/20"
+          className="absolute top-[84px] h-px w-20 bg-white/20"
           style={{ transform: [{ translateX: speedLineBackwardX }] }}
         />
+        <View className="absolute -top-14 left-20 h-28 w-28 rounded-full bg-[#ef1f14]/20" />
+        <View className="absolute -right-12 top-8 h-32 w-32 rounded-full bg-[#ef1f14]/10" />
       </View>
-      <View className="absolute -top-14 left-20 h-28 w-28 rounded-full bg-[#ef1f14]/20" />
-      <View className="absolute -right-12 top-40 h-32 w-32 rounded-full bg-[#ef1f14]/10" />
       <ScrollView
         scrollEnabled={isRegister}
         showsVerticalScrollIndicator={false}
         bounces={false}
         nestedScrollEnabled
         keyboardShouldPersistTaps="handled"
-        style={isRegister ? { maxHeight: registerContentMaxHeight } : undefined}
+        style={[{ zIndex: 1 }, isRegister ? { maxHeight: registerContentMaxHeight } : undefined]}
         contentContainerStyle={{ paddingBottom: isRegister ? 8 : 0 }}>
         <Animated.View style={{ transform: [{ translateX: carX }] }}>
           <Image
