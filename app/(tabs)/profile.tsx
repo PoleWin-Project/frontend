@@ -238,7 +238,7 @@ export default function ProfileScreen() {
                             />
                         </View>
                         <Text style={styles.rankBarHint}>
-                            {rank.label === 'Légende' ? '🏆 Niveau maximum !' : `${(rank.next - points).toLocaleString()} pts avant ${
+                            {rank.label === 'Légende' ? 'Niveau maximum !' : `${(rank.next - points).toLocaleString()} pts avant ${
                                 rank.next === 500 ? 'Pilote' : rank.next === 1000 ? 'Expert' : rank.next === 2000 ? 'Champion' : 'Légende'
                             }`}
                         </Text>
@@ -352,7 +352,7 @@ export default function ProfileScreen() {
                     <Animated.View entering={FadeInDown.delay(160).springify()} style={styles.bioCard}>
                         <Text style={styles.sectionLabel}>Ma Bio</Text>
                         <Text style={styles.bioText}>
-                            {user.profile?.bio || 'Pas encore de bio. Appuie sur ✏️ pour en ajouter une.'}
+                            {user.profile?.bio || 'Pas encore de bio. Appuie sur Modifier pour en ajouter une.'}
                         </Text>
                     </Animated.View>
                 )}

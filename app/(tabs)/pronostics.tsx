@@ -211,7 +211,7 @@ export default function PronosticsScreen() {
                             tourKey="pronostics"
                             shape="rectangle"
                             style={{ flex: 1 }}
-                            text={tourStep(1, 2, 'Fais ton prono 🎯', 'Onglet « À venir » : avant chaque course, tente de deviner le Top 3.')}
+                            text={tourStep(1, 2, 'Fais ton prono', 'Onglet « À venir » : avant chaque course, tente de deviner le Top 3.')}
                         >
                             <TabsTrigger value="upcoming" className="flex-1">
                                 <Text>À venir</Text>
@@ -222,7 +222,7 @@ export default function PronosticsScreen() {
                             tourKey="pronostics"
                             shape="rectangle"
                             style={{ flex: 1 }}
-                            text={tourStep(2, 2, 'Ton historique 📊', 'Onglet « Historique » : tes anciens pronos et tes points de championnat.')}
+                            text={tourStep(2, 2, 'Ton historique', 'Onglet « Historique » : tes anciens pronos et tes points de championnat.')}
                         >
                             <TabsTrigger value="history" className="flex-1">
                                 <Text>Historique</Text>

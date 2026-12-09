@@ -128,7 +128,7 @@ export default function Screen() {
                 zone={2}
                 tourKey="home"
                 shape="circle"
-                text={tourStep(2, 11, 'Messagerie 💬', 'Retrouve tes discussions et notifications ici.')}
+                text={tourStep(2, 11, 'Messagerie', 'Retrouve tes discussions et notifications ici.')}
               >
                 <TouchableOpacity
                   onPress={() => router.push('/messages' as any)}
@@ -155,7 +155,7 @@ export default function Screen() {
             zone={1}
             tourKey="home"
             shape="circle"
-            text={tourStep(1, 11, 'Bienvenue 🏁', "Bienvenue sur PoleWin 🏁 L'app de pronos F1 entre amis ! Suis le guide.")}
+            text={tourStep(1, 11, 'Bienvenue', "Bienvenue sur PoleWin ! L'app de pronos F1 entre amis ! Suis le guide.")}
           >
             <View
               style={{
@@ -207,7 +207,7 @@ export default function Screen() {
             zone={3}
             tourKey="home"
             shape="rectangle"
-            text={tourStep(3, 11, 'Le Garage 🛠️', 'Accède aux mini-jeux du Garage pour gagner des jetons et personnaliser ton profil.')}
+            text={tourStep(3, 11, 'Le Garage', 'Accède aux mini-jeux du Garage pour gagner des jetons et personnaliser ton profil.')}
           >
             <PitStopWidget key={`pit-${refreshKey}`} />
           </TourGuideZone>
@@ -232,7 +232,7 @@ export default function Screen() {
             zone={5}
             tourKey="home"
             shape="rectangle"
-            text={tourStep(5, 11, 'Raccourcis ⚡', 'Ces raccourcis t’emmènent directement aux pronos, au classement et aux écuries.')}
+            text={tourStep(5, 11, 'Raccourcis', 'Ces raccourcis t’emmènent directement aux pronos, au classement et aux écuries.')}
           >
             <QuickStats key={`stats-${refreshKey}`} />
           </TourGuideZone>
@@ -241,7 +241,7 @@ export default function Screen() {
             zone={6}
             tourKey="home"
             shape="rectangle"
-            text={tourStep(6, 11, 'Les actus F1 📰', 'Retrouve les dernières actualités F1 — touche « Voir tout » pour la liste complète.')}
+            text={tourStep(6, 11, 'Les actus F1', 'Retrouve les dernières actualités F1 — touche « Voir tout » pour la liste complète.')}
           >
             <View className="mb-6 flex-row items-center justify-between">
               <Text className="font-heading text-xl font-bold text-foreground">Dernières Actualités</Text>

@@ -142,7 +142,7 @@ export function PoleWinTooltip({
             handleNext?.();
         }
     };
-    const primaryLabel = isLast ? "C'est parti 🏁" : 'Suivant';
+    const primaryLabel = isLast ? "C'est parti" : 'Suivant';
 
     return (
         <Animated.View ref={rowRef} style={[styles.row, { opacity, transform: [{ translateY }] }]}>

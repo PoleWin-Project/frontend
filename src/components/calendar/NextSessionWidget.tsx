@@ -145,7 +145,7 @@ export function NextSessionWidget() {
                 zone={4}
                 tourKey="home"
                 shape="rectangle"
-                text={tourStep(4, 11, 'Prochain GP ⏱️', "Suis le prochain Grand Prix et ouvre la session live d'un simple tap.")}
+                text={tourStep(4, 11, 'Prochain GP', "Suis le prochain Grand Prix et ouvre la session live d'un simple tap.")}
             >
                 <View className="flex-row items-center gap-3 mb-5 px-1">
                     <View className="w-1 h-6 bg-primary rounded-full" />
