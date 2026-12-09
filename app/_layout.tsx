@@ -1,17 +1,24 @@
 import '../global.css';
 
-import { AuthProvider } from '@/providers/AuthContext';
+import { AuthProvider, useAuth } from '@/providers/AuthContext';
 import { SocketProvider } from '@/providers/SocketContext';
 import { DemoProvider } from '@/providers/DemoContext';
 import { NAV_THEME } from '@/lib/theme';
 import { ThemeProvider } from '@react-navigation/native';
 import { PortalHost } from '@rn-primitives/portal';
-import { Stack } from 'expo-router';
+import { Stack, useSegments, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { Montserrat_400Regular, Montserrat_500Medium, Montserrat_600SemiBold, Montserrat_700Bold, Montserrat_700Bold_Italic } from '@expo-google-fonts/montserrat';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+
+import { PushRegistrar } from '@/components/PushRegistrar';
+import { PronoResultsNotifier } from '@/components/game/PronoResultsNotifier';
+import { SeasonLaunchNotice } from '@/components/game/SeasonLaunchNotice';
+import { TourGuideProvider } from 'rn-tourguide';
+import { PoleWinTourProvider } from '@/hooks/usePoleWinTour';
+import { PoleWinTooltip } from '@/components/onboarding/PoleWinTooltip';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -19,15 +26,6 @@ export {
   // Catch any errors thrown by the Layout component.
   ErrorBoundary,
 } from 'expo-router';
-
-import { useAuth } from '@/providers/AuthContext';
-import { useSegments, useRouter } from 'expo-router';
-import { PushRegistrar } from '@/components/PushRegistrar';
-import { PronoResultsNotifier } from '@/components/game/PronoResultsNotifier';
-import { SeasonLaunchNotice } from '@/components/game/SeasonLaunchNotice';
-import { TourGuideProvider } from 'rn-tourguide';
-import { PoleWinTourProvider } from '@/hooks/usePoleWinTour';
-import { PoleWinTooltip } from '@/components/onboarding/PoleWinTooltip';
 
 function AuthGuard({ children }: { children: React.ReactNode }) {
   const { user, isInitialized } = useAuth();

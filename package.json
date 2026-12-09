@@ -14,7 +14,8 @@
     "web": "expo start --web",
     "build": "expo export -p web",
     "check:wording": "node scripts/check-no-gambling-terms.mjs",
-    "clean": "node -e \"const fs=require('fs');['.expo','node_modules'].forEach(p=>{try{fs.rmSync(p,{recursive:true,force:true});}catch{}})\""
+    "clean": "node -e \"const fs=require('fs');['.expo','node_modules'].forEach(p=>{try{fs.rmSync(p,{recursive:true,force:true});}catch{}})\"",
+    "lint": "expo lint"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
@@ -64,6 +65,8 @@
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@types/react": "~19.1.10",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~10.0.0",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "tailwindcss": "^3.4.19",

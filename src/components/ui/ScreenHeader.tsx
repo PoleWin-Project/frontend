@@ -1,11 +1,10 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, Pressable } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Trophy, ChevronLeft } from 'lucide-react-native';
 import { useAuth } from '@/providers/AuthContext';
 import { useRouter } from 'expo-router';
-import { Pressable } from 'react-native';
 
 interface ScreenHeaderProps {
     title: string;

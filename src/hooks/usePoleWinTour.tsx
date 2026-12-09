@@ -229,7 +229,7 @@ export function useScreenTour(tourKey: TourKey, options: ScreenTourOptions = {})
             return () => {
                 if (timer) clearTimeout(timer);
             };
-            // eslint-disable-next-line react-hooks/exhaustive-deps
+            // eslint-disable-next-line react-hooks/exhaustive-deps -- start (rn-tourguide) change à chaque rendu ; delay est fixe ; shouldAutoStart suit done, déjà listé ; replayNonce relance le guide
         }, [canStart, tourKey, replayNonce, done]),
     );
 }

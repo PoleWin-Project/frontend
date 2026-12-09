@@ -98,7 +98,7 @@ export default function PaddockScreen() {
                   <ChevronLeft color="white" size={22} />
                 </Pressable>
               </View>
-              <Text accessibilityRole="header" style={[styles.heading, display, { fontSize: pageWidth < 375 ? 32 : 39, lineHeight: pageWidth < 375 ? 44 : 52 }]}>LE PADDOCK<Text style={[styles.slashes, display]}> ///</Text></Text>
+              <Text accessibilityRole="header" style={[styles.heading, display, { fontSize: pageWidth < 375 ? 32 : 39, lineHeight: pageWidth < 375 ? 44 : 52 }]}>LE PADDOCK<Text style={[styles.slashes, display]}>{' ///'}</Text></Text>
               <Text style={styles.subtitle}>La signature de ton pilote.</Text>
               {accessToken && <LinearGradient colors={['#151b1f', '#090c0f']} style={styles.pass}>
                 <PilotAvatar appearance={appearance} size={58} label={user?.username} />
@@ -157,7 +157,7 @@ export default function PaddockScreen() {
                 >
                   {tab === 'shop' ? 'LA SÉLECTION' : 'MA COLLECTION'}
                 </Text>
-                <Text style={[styles.sectionSlashes, display]}>///</Text>
+                <Text style={[styles.sectionSlashes, display]}>{'///'}</Text>
               </View>
               <Text style={styles.rotation}>{tab === 'shop' ? data ? `Rotation le ${rotationDate} · 00 h UTC` : 'La sélection de la semaine' : 'Tes équipements, pour toutes les saisons.'}</Text>
               {error && <View accessibilityRole="alert" style={styles.notice}><Text style={styles.body}>{error}</Text><Pressable accessibilityRole="button" onPress={() => setReload(n => n + 1)} style={styles.retry}><Text style={styles.retryText}>Réessayer</Text></Pressable></View>}
