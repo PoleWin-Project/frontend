@@ -99,15 +99,15 @@ export function SignInForm() {
   const router = useRouter();
   const { login, register, loginWithGoogle, loginWithApple, isLoading, error, clearError } = useAuth();
   const { height: screenHeight } = useWindowDimensions();
-  const usernameInputRef = React.useRef<TextInput>(null);
+  const usernameInputRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
   const [mode, setMode] = React.useState<AuthMode>('login');
   const [tabsWidth, setTabsWidth] = React.useState(0);
   const sliderProgress = React.useRef(new Animated.Value(0)).current;
   const bgLineForward = React.useRef(new Animated.Value(0)).current;
   const bgLineBackward = React.useRef(new Animated.Value(0)).current;
   const carTranslateX = React.useRef(new Animated.Value(0)).current;
-  const passwordInputRef = React.useRef<TextInput>(null);
-  const confirmPasswordInputRef = React.useRef<TextInput>(null);
+  const passwordInputRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
+  const confirmPasswordInputRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const [identifier, setIdentifier] = React.useState('');
   const [username, setUsername] = React.useState('');

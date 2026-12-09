@@ -77,14 +77,14 @@ function PlayerRow({ item, index, isMe, sort }: { item: PlayerRank; index: numbe
                 <LinearGradient
                     colors={[`rgba(${medal.rgb}, 0.15)`, 'transparent']}
                     start={{ x: 0, y: 0 }} end={{ x: 0.8, y: 0 }}
-                    style={[StyleSheet.absoluteFillObject, { borderRadius: 20 }]}
+                    style={[StyleSheet.absoluteFill, { borderRadius: 20 }]}
                 />
             )}
             {isMe && (!isPodium || !medal) && (
                 <LinearGradient
                     colors={['rgba(225,6,0,0.15)', 'transparent']}
                     start={{ x: 0, y: 0 }} end={{ x: 0.8, y: 0 }}
-                    style={[StyleSheet.absoluteFillObject, { borderRadius: 20 }]}
+                    style={[StyleSheet.absoluteFill, { borderRadius: 20 }]}
                 />
             )}
 
@@ -242,7 +242,7 @@ export default function PlayerLeaderboardScreen() {
                     colors={['rgba(225,6,0,0.32)', 'rgba(225,6,0,0.08)', 'rgba(255,255,255,0.02)']}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
-                    style={StyleSheet.absoluteFillObject}
+                    style={StyleSheet.absoluteFill}
                 />
                 <View style={styles.privateLeagueIcon}>
                     <Flag size={22} color="#fff" fill="rgba(255,255,255,0.14)" />
@@ -333,7 +333,7 @@ export default function PlayerLeaderboardScreen() {
                         <LinearGradient
                             colors={['rgba(225,6,0,0.15)', 'transparent']}
                             start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
-                            style={StyleSheet.absoluteFillObject}
+                            style={StyleSheet.absoluteFill}
                         />
                         <PilotAvatar appearance={myRank.cosmetics ?? user?.cosmetics} size={44} label={user?.username ?? 'Mon avatar'} />
                         <View style={styles.myRankLeft}>
@@ -458,7 +458,7 @@ const styles = StyleSheet.create({
     emptySubText: { color: 'rgba(255,255,255,0.4)', fontSize: 13, marginTop: 4 },
 
     loadingOverlay: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: 'rgba(0,0,0,0.7)',
         alignItems: 'center', justifyContent: 'center',
     },

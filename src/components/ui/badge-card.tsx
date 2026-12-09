@@ -58,7 +58,7 @@ function BadgeModal({
                 <Pressable accessible={false} accessibilityViewIsModal style={[m.sheet, { maxHeight: height - 100 }]} onPress={e => e.stopPropagation()}>
                     <LinearGradient
                         colors={[earned ? rc.glow : '#ffffff0a', 'transparent']}
-                        style={StyleSheet.absoluteFillObject}
+                        style={StyleSheet.absoluteFill}
                         start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }}
                     />
 
@@ -166,7 +166,7 @@ export function BadgeTileHero({
                 {earned && (
                     <LinearGradient
                         colors={[rc.glow, 'transparent']}
-                        style={[StyleSheet.absoluteFillObject, { height: '50%' }]}
+                        style={[StyleSheet.absoluteFill, { height: '50%' }]}
                         start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }}
                         pointerEvents="none"
                     />

@@ -7,12 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "polewin",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/images/polewin.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#050507"
-    },
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -26,7 +20,6 @@
     },
     "android": {
       "package": "com.polewin.app",
-      "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#050507"
@@ -40,6 +33,14 @@
     "plugins": [
       "expo-router",
       "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/polewin.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#050507"
+        }
+      ],
       "expo-web-browser",
       [
         "@react-native-google-signin/google-signin",
@@ -52,7 +53,7 @@
         "expo-build-properties",
         {
           "ios": {
-            "deploymentTarget": "15.1",
+            "deploymentTarget": "16.4",
             "useFrameworks": "static"
           }
         }
@@ -63,7 +64,7 @@
           "color": "#E10600"
         }
       ],
-      "./plugins/withPodsDeploymentTarget"
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true

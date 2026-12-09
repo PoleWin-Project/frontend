@@ -21,7 +21,7 @@ export default function SearchScreen() {
     const [statuses, setStatuses]     = useState<Record<number, FriendStatus>>({});
     const [actionId, setActionId]     = useState<number | null>(null);
     const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const inputRef    = useRef<TextInput>(null);
+    const inputRef    = useRef<React.ComponentRef<typeof TextInput>>(null);
 
     useEffect(() => {
         setTimeout(() => inputRef.current?.focus(), 100);

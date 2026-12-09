@@ -91,7 +91,7 @@ export default function PaddockScreen() {
         <View style={{ width: pageWidth }}>
           <View style={styles.intro}>
             <Image accessible={false} source={BOX} style={styles.decorImage} resizeMode="cover" />
-            <LinearGradient pointerEvents="none" colors={['#07090bb0', '#07090b88', '#07090b']} style={StyleSheet.absoluteFillObject} />
+            <LinearGradient pointerEvents="none" colors={['#07090bb0', '#07090b88', '#07090b']} style={StyleSheet.absoluteFill} />
             <View style={{ paddingTop: 12, paddingHorizontal: padding }}>
               <View style={styles.brandRow}>
                 <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={() => router.back()} style={styles.back}>
@@ -135,8 +135,8 @@ export default function PaddockScreen() {
             </View>
             <View style={[styles.box, { height: pageWidth < 375 ? 174 : 196 }]}>
               <Image accessible={false} source={BOX} style={styles.decorImage} resizeMode="cover" />
-              <LinearGradient pointerEvents="none" colors={['#07090b00', '#07090b66', '#07090b']} style={StyleSheet.absoluteFillObject} />
-              <LinearGradient pointerEvents="none" colors={['#07090bbb', '#07090b00']} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFillObject} />
+              <LinearGradient pointerEvents="none" colors={['#07090b00', '#07090b66', '#07090b']} style={StyleSheet.absoluteFill} />
+              <LinearGradient pointerEvents="none" colors={['#07090bbb', '#07090b00']} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
               <View style={[styles.boxCopy, { left: padding + 12 }]}>
                 <Text style={[styles.boxTitle, display]}>TON BOX.{'\n'}TON STYLE.</Text>
                 <Text style={styles.boxSubtitle}>Prépare ton pilote.</Text>

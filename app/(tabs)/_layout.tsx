@@ -3,7 +3,7 @@ import { PilotAvatar } from '@/components/paddock/PilotAvatar';
 import { Tabs } from 'expo-router';
 import { Home, Newspaper, Trophy, Medal } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { PlatformPressable } from '@react-navigation/elements';
+import { PlatformPressable } from 'expo-router/react-navigation';
 import { TourGuideZone } from 'rn-tourguide';
 import { tourStep } from '@/lib/onboarding';
 

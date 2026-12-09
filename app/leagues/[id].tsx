@@ -179,7 +179,7 @@ export default function LeagueDetailScreen() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#E10600" />}
       >
         <Animated.View entering={FadeIn.duration(350)} style={[styles.hero, { paddingTop: insets.top + 8 }]}>
-          <LinearGradient colors={[`${accent}66`, '#170304', '#050507']} style={StyleSheet.absoluteFillObject} />
+          <LinearGradient colors={[`${accent}66`, '#170304', '#050507']} style={StyleSheet.absoluteFill} />
           <View style={styles.heroTop}>
             <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={() => router.back()} style={styles.roundButton}><ChevronLeft size={23} color="#fff" /></Pressable>
             <View style={styles.heroBadge}><Flag size={12} color="#fff" /><Text style={styles.heroBadgeText}>ÉCURIE PRIVÉE</Text></View>

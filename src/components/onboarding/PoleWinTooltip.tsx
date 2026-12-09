@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { TooltipProps } from 'rn-tourguide';
 import { parseTourStep } from '@/lib/onboarding';
@@ -42,7 +42,7 @@ export function PoleWinTooltip({
     const { markTourDone } = usePoleWinTour();
     const { step, total, title, body } = parseTourStep(currentStep?.text);
 
-    const rowRef = useRef<View>(null);
+    const rowRef = useRef<ComponentRef<typeof View>>(null);
     const opacity = useRef(new Animated.Value(0)).current;
     const translateY = useRef(new Animated.Value(16)).current;
     const pulse = useRef(new Animated.Value(0)).current;

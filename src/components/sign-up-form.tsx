@@ -47,9 +47,9 @@ type SignUpFormProps = {
 
 export function SignUpForm({ onSuccess, onSignInPress }: SignUpFormProps) {
   const { register, loginWithGoogle, loginWithApple, isLoading, error, clearError } = useAuth();
-  const confirmPasswordRef = React.useRef<TextInput>(null);
-  const usernameRef = React.useRef<TextInput>(null);
-  const passwordRef = React.useRef<TextInput>(null);
+  const confirmPasswordRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
+  const usernameRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
+  const passwordRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const [email, setEmail] = React.useState('');
   const [username, setUsername] = React.useState('');

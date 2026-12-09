@@ -38,7 +38,7 @@ export default function Screen() {
   const { on } = useSocket();
   const { colorScheme } = useColorScheme();
   const router = useRouter();
-  const tourScrollRef = React.useRef<ScrollView>(null);
+  const tourScrollRef = React.useRef<React.ComponentRef<typeof ScrollView>>(null);
   const tourScrollY = React.useRef(0);
   useScreenTour('home', { scrollRef: tourScrollRef, scrollYRef: tourScrollY, scrollZones: HOME_SCROLL_ZONES });
   const [latestNews, setLatestNews] = useState<NewsArticle[]>([]);
