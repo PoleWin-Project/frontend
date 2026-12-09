@@ -143,13 +143,13 @@ export default function ProfileScreen() {
     }
 
     const handleLogout = () => Alert.alert(
-        'Déconnexion', 'Voulez-vous vraiment vous déconnecter ?',
+        'Déconnexion', 'Veux-tu vraiment te déconnecter ?',
         [{ text: 'Annuler', style: 'cancel' }, { text: 'Déconnexion', style: 'destructive', onPress: logout }]
     );
 
     const handleDeleteAccount = () => Alert.alert(
         'Supprimer le compte',
-        'Cette action est irréversible. Toutes vos données seront effacées.',
+        'Cette action est irréversible. Toutes tes données seront effacées.',
         [
             { text: 'Annuler', style: 'cancel' },
             { text: 'Supprimer', style: 'destructive', onPress: async () => {

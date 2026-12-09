@@ -339,7 +339,7 @@ export default function PronosticsScreen() {
                                 </View>
                                 <Text className="text-lg font-bold text-foreground mb-2 text-center">{nextMeeting ? nextMeeting.meeting_name : 'Pas d’événement détecté'}</Text>
                                 <Text className="text-muted-foreground text-center text-sm">
-                                    {nextMeeting ? 'Les pronostics de ce Grand Prix ne sont pas encore disponibles. Revenez bientôt !' : 'Le calendrier F1 est en cours de mise à jour. Revenez bientôt !'}
+                                    {nextMeeting ? 'Les pronostics de ce Grand Prix ne sont pas encore disponibles. Reviens bientôt !' : 'Le calendrier F1 est en cours de mise à jour. Reviens bientôt !'}
                                 </Text>
                             </View>
                         )}
@@ -408,7 +408,7 @@ export default function PronosticsScreen() {
                                 <Text className="text-lg font-bold text-foreground mb-2 text-center">Aucun pronostic</Text>
                                 <Text className="text-muted-foreground text-center text-sm">
                                     {historyFilter === 'ALL' 
-                                        ? "Vous n'avez pas encore fait de pronostics." 
+                                        ? "Tu n'as pas encore fait de pronostics." 
                                         : "Aucun pronostic ne correspond à ce filtre."}
                                 </Text>
                             </View>

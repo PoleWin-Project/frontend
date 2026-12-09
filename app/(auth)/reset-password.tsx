@@ -61,7 +61,7 @@ export default function ResetPasswordScreen() {
     setMessage(null);
     
     if (!token) {
-      setError('Jeton manquant. Veuillez recliquer sur le lien dans votre email.');
+      setError('Jeton manquant. Reclique sur le lien dans ton email.');
       return;
     }
 
@@ -76,7 +76,7 @@ export default function ResetPasswordScreen() {
     setIsLoading(false);
 
     if (result.ok) {
-      setMessage("Votre mot de passe a été réinitialisé avec succès !");
+      setMessage("Ton mot de passe a été réinitialisé avec succès !");
     } else {
       setError(result.error);
     }
@@ -97,7 +97,7 @@ export default function ResetPasswordScreen() {
             Nouveau mot de passe
           </Text>
           <Text className="text-sm leading-5 text-white/70 mb-6">
-            Créez un nouveau mot de passe fort pour votre compte.
+            Crée un nouveau mot de passe fort pour ton compte.
           </Text>
 
           {error ? (

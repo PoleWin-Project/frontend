@@ -64,7 +64,7 @@ export default function FriendsScreen() {
                     <Users size={32} color="#fff" />
                 </View>
                 <Text style={styles.emptyText}>Aucun ami trouvé</Text>
-                <Text style={styles.emptySubText}>Ajoutez des pilotes pour comparer vos scores !</Text>
+                <Text style={styles.emptySubText}>Ajoute des pilotes pour comparer tes scores !</Text>
             </Animated.View>
         ) : null
     );

@@ -27,7 +27,7 @@ export default function ForgotPasswordScreen() {
     setMessage(null);
     
     if (!email.trim()) {
-      setError('Veuillez entrer votre adresse email.');
+      setError('Entre ton adresse email.');
       return;
     }
 
@@ -36,7 +36,7 @@ export default function ForgotPasswordScreen() {
     setIsLoading(false);
 
     if (result.ok) {
-      setMessage("Si un compte est associé à cette adresse, vous recevrez un email contenant un lien pour réinitialiser votre mot de passe.");
+      setMessage("Si un compte est associé à cette adresse, tu recevras un email contenant un lien pour réinitialiser ton mot de passe.");
     } else {
       setError(result.error);
     }
@@ -61,7 +61,7 @@ export default function ForgotPasswordScreen() {
             Mot de passe oublié ?
           </Text>
           <Text className="text-sm leading-5 text-white/70 mb-6">
-            Saisissez l'adresse email associée à votre compte. Nous vous enverrons un lien pour réinitialiser votre mot de passe.
+            Saisis l'adresse email associée à ton compte. Nous t'enverrons un lien pour réinitialiser ton mot de passe.
           </Text>
 
           {error ? (
@@ -88,7 +88,7 @@ export default function ForgotPasswordScreen() {
                 </View>
                 <Input
                   id="email"
-                  placeholder="Votre email"
+                  placeholder="Ton email"
                   value={email}
                   onChangeText={setEmail}
                   keyboardType="email-address"

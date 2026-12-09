@@ -313,7 +313,7 @@ export function NextSessionWidget() {
                             >
                                 <Gamepad2 size={18} color="white" />
                                 <Text className="text-white font-black uppercase tracking-widest italic" numberOfLines={1} adjustsFontSizeToFit>
-                                    Faire vos pronostics
+                                    Faire tes pronostics
                                 </Text>
                             </TouchableOpacity>
                         </Link>

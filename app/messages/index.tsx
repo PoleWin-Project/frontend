@@ -82,7 +82,7 @@ export default function MessagesScreen() {
                         numberOfLines={1}
                         className={`text-xs ${isUnread ? 'text-white font-semibold' : 'text-white/40'}`}
                     >
-                        {item.lastMessage.senderId === user?.id ? 'Vous : ' : ''}{item.lastMessage.content}
+                        {item.lastMessage.senderId === user?.id ? 'Toi : ' : ''}{item.lastMessage.content}
                     </Text>
                 </View>
                 {isUnread && (
@@ -105,7 +105,7 @@ export default function MessagesScreen() {
                 </TouchableOpacity>
                 <View className="flex-1">
                     <Text className="text-white font-bold text-sm">{name}</Text>
-                    <Text className="text-white/40 text-xs">vous a envoyé une demande</Text>
+                    <Text className="text-white/40 text-xs">t'a envoyé une demande</Text>
                 </View>
                 <View className="flex-row gap-2">
                     <TouchableOpacity
@@ -171,7 +171,7 @@ export default function MessagesScreen() {
                     <View className="flex-1 items-center justify-center px-8">
                         <MessageCircle size={48} color="rgba(255,255,255,0.1)" />
                         <Text className="text-white/30 text-center mt-4">Aucune conversation pour l'instant</Text>
-                        <Text className="text-white/20 text-center text-xs mt-2">Ajoutez des amis pour commencer à discuter</Text>
+                        <Text className="text-white/20 text-center text-xs mt-2">Ajoute des amis pour commencer à discuter</Text>
                     </View>
                 ) : (
                     <FlatList

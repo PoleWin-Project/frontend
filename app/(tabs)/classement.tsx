@@ -218,7 +218,7 @@ export default function PlayerLeaderboardScreen() {
                     <Users size={32} color="#fff" />
                 </View>
                 <Text style={styles.emptyText}>Aucun pilote trouvé</Text>
-                <Text style={styles.emptySubText}>Vérifiez l'orthographe</Text>
+                <Text style={styles.emptySubText}>Vérifie l'orthographe</Text>
             </Animated.View>
         ) : null
         , [loading]);
@@ -337,7 +337,7 @@ export default function PlayerLeaderboardScreen() {
                         />
                         <PilotAvatar appearance={myRank.cosmetics ?? user?.cosmetics} size={44} label={user?.username ?? 'Mon avatar'} />
                         <View style={styles.myRankLeft}>
-                            <Text style={styles.myRankLabel}>Votre Position</Text>
+                            <Text style={styles.myRankLabel}>Ta Position</Text>
                             <Text style={styles.myRankUsername}>{user?.username ?? myRank.username}</Text>
                         </View>
                         <View style={styles.myRankRight}>

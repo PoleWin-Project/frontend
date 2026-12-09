@@ -194,7 +194,7 @@ export default function MeetingDetailScreen() {
                         <View className="bg-primary/10 border border-primary/20 rounded-xl p-4">
                             <Text className="text-xs text-primary font-bold uppercase mb-1">Note</Text>
                             <Text className="text-sm text-foreground/80 italic leading-snug">
-                                Les horaires des sessions sont automatiquement convertis à l'heure locale de votre appareil.
+                                Les horaires des sessions sont automatiquement convertis à l'heure locale de ton appareil.
                             </Text>
                         </View>
                     </ScrollView>
