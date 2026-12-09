@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     emptySubText: { color: 'rgba(255,255,255,0.4)', fontSize: 13, marginTop: 4 },
 
     loadingOverlay: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: 'rgba(0,0,0,0.7)',
         alignItems: 'center', justifyContent: 'center',
     },

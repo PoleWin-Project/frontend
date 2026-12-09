@@ -18,7 +18,7 @@ import { GuestPrompt } from '@/components/ui/GuestPrompt';
 import { TourGuideZone } from 'rn-tourguide';
 import { useScreenTour } from '@/hooks/usePoleWinTour';
 import { tourStep } from '@/lib/onboarding';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from 'expo-router/react-navigation';
 
 export default function PronosticsScreen() {
     const cardWidth = useWindowDimensions().width - 32;

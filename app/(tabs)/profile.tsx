@@ -198,7 +198,7 @@ export default function ProfileScreen() {
                 <Animated.View entering={FadeInDown.delay(60).springify()} style={styles.heroCard}>
                     <LinearGradient
                         colors={[avatarGradient[0] + '20', 'transparent']}
-                        style={StyleSheet.absoluteFillObject}
+                        style={StyleSheet.absoluteFill}
                         start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
                     />
 
@@ -525,7 +525,7 @@ export default function ProfileScreen() {
             </ScrollView>
 
             {isAuthLoading && (
-                <View style={StyleSheet.absoluteFillObject as any}>
+                <View style={StyleSheet.absoluteFill as any}>
                     <View style={styles.loadingOverlay}>
                         <ActivityIndicator size="large" color="#E10600" />
                     </View>

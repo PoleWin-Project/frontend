@@ -4,7 +4,7 @@ import { AuthProvider, useAuth } from '@/providers/AuthContext';
 import { SocketProvider } from '@/providers/SocketContext';
 import { DemoProvider } from '@/providers/DemoContext';
 import { NAV_THEME } from '@/lib/theme';
-import { ThemeProvider } from '@react-navigation/native';
+import { ThemeProvider } from 'expo-router/react-navigation';
 import { PortalHost } from '@rn-primitives/portal';
 import { Stack, useSegments, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';

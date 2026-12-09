@@ -43,7 +43,7 @@ export default function JoinLeagueScreen() {
 
   return (
     <View style={styles.root}>
-      <LinearGradient colors={['#2a0000', '#09090c', '#050507']} style={StyleSheet.absoluteFillObject} />
+      <LinearGradient colors={['#2a0000', '#09090c', '#050507']} style={StyleSheet.absoluteFill} />
       <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={() => router.back()} style={styles.back}>
         <ChevronLeft size={24} color="#fff" />
       </Pressable>

@@ -36,7 +36,7 @@ export function F1LeagueHero({ onCreate, onJoin }: F1LeagueHeroProps) {
 
   return (
     <Animated.View entering={FadeInDown.springify().damping(16)} style={styles.hero}>
-      <LinearGradient colors={['#260000', '#0d0d10', '#050507']} style={StyleSheet.absoluteFillObject} />
+      <LinearGradient colors={['#260000', '#0d0d10', '#050507']} style={StyleSheet.absoluteFill} />
       <View pointerEvents="none" style={styles.checkerGrid}>
         {CHECKERS.map(index => (
           <View key={index} style={[styles.checker, (index + Math.floor(index / 6)) % 2 === 0 && styles.checkerOn]} />

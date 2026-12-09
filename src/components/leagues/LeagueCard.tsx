@@ -28,7 +28,7 @@ export function LeagueCard({ league, index, onPress }: { league: LeagueSummary; 
       onPressOut={() => { scale.value = withSpring(1); }}
       style={[styles.card, animatedStyle]}
     >
-      <LinearGradient colors={[`${accent}2a`, 'rgba(12,12,15,0.98)']} start={{ x: 0, y: 0 }} end={{ x: 0.75, y: 0.7 }} style={StyleSheet.absoluteFillObject} />
+      <LinearGradient colors={[`${accent}2a`, 'rgba(12,12,15,0.98)']} start={{ x: 0, y: 0 }} end={{ x: 0.75, y: 0.7 }} style={StyleSheet.absoluteFill} />
       <View style={[styles.numberPlate, { borderColor: `${accent}70` }]}>
         <Shield size={21} color={accent} fill={`${accent}22`} />
         <Text style={[styles.number, { color: accent }]}>{String(league.id).padStart(2, '0').slice(-2)}</Text>

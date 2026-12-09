@@ -217,7 +217,7 @@ export default function UserProfileScreen() {
                 <Animated.View entering={FadeInDown.delay(60).springify()} style={s.avatarCard}>
                     <LinearGradient
                         colors={[avatarColor(name) + '25', 'transparent']}
-                        style={StyleSheet.absoluteFillObject}
+                        style={StyleSheet.absoluteFill}
                         start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
                     />
 
