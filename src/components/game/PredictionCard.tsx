@@ -318,7 +318,7 @@ export function PredictionCard({ prediction, initialPronostic, drivers, onRefres
                             <HelpCircle size={16} color="#9ca3af" />
                         </TouchableOpacity>
                         <Button
-                            testID="prono-open"
+                            testID={`prono-open-${prediction.type}`}
                             onPress={() => !isLocked && setPickerVisible(true)}
                             disabled={isLocked}
                             className="w-full bg-foreground h-10"

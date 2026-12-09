@@ -2,16 +2,35 @@
 #
 # Prérequis :
 #  - l'app de dev installée sur le simulateur ou l'émulateur, Metro lancé (npm run dev) ;
-#  - le back lancé, avec un Grand Prix dont les pronos sont ouverts ;
+#  - le back lancé, avec un Grand Prix dont les pronos sont ouverts
+#    (pilote gagnant, pole, sprint ou meilleur tour) et pas encore joués par ce compte ;
+#  - OpenF1 joignable par le back : la liste des pilotes en vient ;
 #  - un compte de test sur ce back (faux joueur, jamais un vrai compte).
 #
 # Lancement (les identifiants ne sont jamais écrits dans le dépôt) :
 #   maestro test -e EMAIL=pilote@exemple.test -e PASSWORD='...' .maestro/
+# Metro sur un autre port : ajouter -e METRO_URL=http://localhost:8083
 appId: com.polewin.app
 name: Connexion, prono et classement
+env:
+  METRO_URL: http://localhost:8081
 ---
+# On repart d'une app vide, comme une première installation.
 - launchApp:
     clearState: true
+
+# clearState efface aussi l'adresse de Metro dans l'app de dev : on la redonne.
+- openLink: exp+polewin://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+- runFlow:
+    when:
+      visible: Ouvrir
+    commands:
+      - tapOn: Ouvrir
+- runFlow:
+    when:
+      visible: Open
+    commands:
+      - tapOn: Open
 
 # Le tour guidé s'ouvre au premier lancement : on le passe.
 - runFlow:
@@ -32,7 +51,8 @@ name: Connexion, prono et classement
     visible: Pronos
     timeout: 15000
 
-# 2. Faire un prono sur la première prédiction ouverte
+# 2. Faire un prono sur la première prédiction à un seul pilote pas encore jouée
+#    (le podium demande trois pilotes, la voiture de sécurité un oui ou non).
 - tapOn: Pronos
 - runFlow:
     when:
@@ -42,17 +62,24 @@ name: Connexion, prono et classement
 - extendedWaitUntil:
     visible: Sessions à venir
     timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: prono-open-(RACE_WINNER|POLE_POSITION|SPRINT_WINNER|FASTEST_LAP)
+    direction: RIGHT
 - tapOn:
-    id: prono-open
+    id: prono-open-(RACE_WINNER|POLE_POSITION|SPRINT_WINNER|FASTEST_LAP)
     index: 0
 - tapOn:
     id: prono-driver-.*
     index: 0
 - tapOn:
     id: prono-submit
+# La fenêtre de choix se ferme seulement si le back a enregistré le prono.
 - extendedWaitUntil:
-    visible: Ton pronostic
+    notVisible:
+      id: prono-submit
     timeout: 10000
+- assertNotVisible: Pronostic non enregistré
 
 # 3. Voir le classement
 - tapOn: Classement

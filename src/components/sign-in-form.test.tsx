@@ -26,6 +26,8 @@ jest.mock('@react-native-google-signin/google-signin', () => ({
 beforeEach(() => {
   jest.clearAllMocks();
   mockAuth.register.mockResolvedValue({ ok: true });
+  mockAuth.isLoading = false;
+  mockAuth.error = null;
 });
 
 describe('écran de connexion', () => {
