@@ -1,4 +1,5 @@
 import '../global.css';
+import '@/lib/nativewind-interop';
 
 import { AuthProvider, useAuth } from '@/providers/AuthContext';
 import { SocketProvider } from '@/providers/SocketContext';
