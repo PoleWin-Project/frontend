@@ -78,7 +78,7 @@ export default function LiveSessionScreen() {
                 const result = demo.endDemo();
                 if (result) {
                     Alert.alert(
-                        result.won ? '🏆 Bravo !' : 'Course terminée',
+                        result.won ? 'Bravo !' : 'Course terminée',
                         // Démo : points fictifs, jamais crédités. Un pronostic incorrect ne coûte rien.
                         result.won
                             ? `${result.winner} a gagné Monaco 2024 — comme tu l'avais prédit ! +${DEMO_REWARD_POINTS} pts (démo)`

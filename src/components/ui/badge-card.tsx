@@ -352,14 +352,14 @@ const h = StyleSheet.create({
         borderWidth: 1, borderRadius: 20,
         overflow: 'hidden',
     },
-    img:       { position: 'absolute', top: 0, left: 0, width: HERO_SIZE, height: HERO_SIZE },
+    img:       { position: 'absolute', top: 8, left: 0, width: HERO_SIZE, height: HERO_SIZE - 60 },
     imgLocked: { opacity: 0.55 },
     iconCenter: {
         position: 'absolute', top: 0, left: 0, width: HERO_SIZE, height: HERO_SIZE,
         alignItems: 'center', justifyContent: 'center',
     },
     lockCenter: {
-        position: 'absolute', top: 0, left: 0, width: HERO_SIZE, height: HERO_SIZE,
+        position: 'absolute', top: 8, left: 0, width: HERO_SIZE, height: HERO_SIZE - 60,
         alignItems: 'center', justifyContent: 'center',
     },
     lockCircle: {

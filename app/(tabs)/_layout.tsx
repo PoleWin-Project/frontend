@@ -34,11 +34,11 @@ function makeTabButton(zone: number, title: string, body: string) {
     };
 }
 
-const AccueilTabButton = makeTabButton(7, 'Accueil 🏠', "L'accueil : ton tableau de bord — actus, prochain GP et raccourcis.");
-const ChampionnatTabButton = makeTabButton(8, 'Championnat 🏆', 'Le championnat : calendrier des GP et classements pilotes & écuries.');
-const ClassementTabButton = makeTabButton(9, 'Classement 🥇', 'Le classement : ta position face aux autres joueurs.');
-const PronosTabButton = makeTabButton(10, 'Pronos 🎯', 'Les pronos : devine le vainqueur avant chaque course et marque des points.');
-const ProfilTabButton = makeTabButton(11, 'Profil 👤', 'Ton profil : badges, statistiques et réglages.');
+const AccueilTabButton = makeTabButton(7, 'Accueil', "L'accueil : ton tableau de bord — actus, prochain GP et raccourcis.");
+const ChampionnatTabButton = makeTabButton(8, 'Championnat', 'Le championnat : calendrier des GP et classements pilotes & écuries.');
+const ClassementTabButton = makeTabButton(9, 'Classement', 'Le classement : ta position face aux autres joueurs.');
+const PronosTabButton = makeTabButton(10, 'Pronos', 'Les pronos : devine le vainqueur avant chaque course et marque des points.');
+const ProfilTabButton = makeTabButton(11, 'Profil', 'Ton profil : badges, statistiques et réglages.');
 
 export default function TabLayout() {
     const insets = useSafeAreaInsets();

@@ -176,7 +176,7 @@ export function LiveChat({ sessionKey }: LiveChatProps) {
                         <View className="flex-1 items-center justify-center px-6">
                             <MessageCircle size={28} color="rgba(255,255,255,0.1)" />
                             <Text className="text-white/30 text-center text-sm mt-3">
-                                Soyez le premier à commenter !
+                                Sois le premier à commenter !
                             </Text>
                         </View>
                     ) : (
@@ -201,7 +201,7 @@ export function LiveChat({ sessionKey }: LiveChatProps) {
                     {!user ? (
                         <View className="bg-white/5 rounded-2xl px-4 py-2.5 items-center">
                             <Text className="text-white/40 text-xs font-bold uppercase">
-                                Connectez-vous pour participer
+                                Connecte-toi pour participer
                             </Text>
                         </View>
                     ) : (
@@ -209,7 +209,7 @@ export function LiveChat({ sessionKey }: LiveChatProps) {
                             <TextInput
                                 value={inputText}
                                 onChangeText={setInputText}
-                                placeholder="Votre message..."
+                                placeholder="Ton message..."
                                 placeholderTextColor="rgba(255,255,255,0.25)"
                                 className="flex-1 bg-white/5 border border-white/10 rounded-2xl px-4 py-2 text-white text-sm"
                                 onSubmitEditing={handleSend}

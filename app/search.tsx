@@ -131,7 +131,7 @@ export default function SearchScreen() {
                         <Text className="text-white font-bold text-sm">{name}</Text>
                         {isMe && (
                             <View className="bg-primary/20 px-1.5 py-0.5 rounded-full">
-                                <Text className="text-primary text-[9px] font-bold">Vous</Text>
+                                <Text className="text-primary text-[9px] font-bold">Toi</Text>
                             </View>
                         )}
                     </View>

@@ -167,7 +167,7 @@ export default function ConversationScreen() {
                     contentContainerStyle={{ padding: 12, paddingBottom: 8, flexGrow: 1, justifyContent: messages.length === 0 ? 'center' : 'flex-end' }}
                     ListEmptyComponent={
                         <View className="items-center py-8">
-                            <Text className="text-white/20 text-sm">Commencez la conversation !</Text>
+                            <Text className="text-white/60 text-sm">Commence la conversation !</Text>
                         </View>
                     }
                     showsVerticalScrollIndicator={false}

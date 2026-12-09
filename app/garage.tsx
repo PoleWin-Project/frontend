@@ -56,7 +56,7 @@ export default function GarageScreen() {
     {
       id: 'reaction',
       title: 'Reaction Test',
-      subtitle: 'Réveillez le pilote en vous',
+      subtitle: 'Réveille le pilote en toi',
       reward: 'Jusqu\'à 50 jetons',
       icon: Timer,
       color: '#E10600',
@@ -65,7 +65,7 @@ export default function GarageScreen() {
     {
       id: 'quiz',
       title: 'Quizz F1',
-      subtitle: 'Testez vos connaissances',
+      subtitle: 'Teste tes connaissances',
       reward: 'Bientôt disponible',
       icon: Trophy,
       color: '#FFD700',

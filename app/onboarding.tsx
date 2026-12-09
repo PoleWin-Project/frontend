@@ -100,7 +100,7 @@ export default function OnboardingScreen() {
         </Pressable>
       </View>
 
-      <ScrollView className="flex-1" contentContainerClassName="px-6 py-8">
+      <ScrollView className="flex-1" contentContainerClassName="px-6 py-8" contentContainerStyle={{ paddingBottom: 32 + 72 + Math.max(insets.bottom, 24) }}>
         {step === 1 && (
           <Animated.View className="flex-1">
             <Text className="text-3xl font-bold text-white mb-2">Ton écurie ?</Text>

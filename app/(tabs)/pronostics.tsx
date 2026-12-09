@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, RefreshControl, TouchableOpacity, Image } from 'react-native';
+import { View, ScrollView, RefreshControl, TouchableOpacity, Image, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { Calendar, MapPin, Info, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { fetchCurrentWeekend, RaceSession, Prediction, Pronostic, fetchDrivers, Driver, fetchMyPronosticsHistory, fetchMeetings, MeetingItem } from '@/lib/api/meetings';
@@ -21,6 +21,7 @@ import { tourStep } from '@/lib/onboarding';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function PronosticsScreen() {
+    const cardWidth = useWindowDimensions().width - 32;
     const { user, refreshProfile } = useAuth();
 
     useScreenTour('pronostics');
@@ -211,7 +212,7 @@ export default function PronosticsScreen() {
                             tourKey="pronostics"
                             shape="rectangle"
                             style={{ flex: 1 }}
-                            text={tourStep(1, 2, 'Fais ton prono 🎯', 'Onglet « À venir » : avant chaque course, tente de deviner le Top 3.')}
+                            text={tourStep(1, 2, 'Fais ton prono', 'Onglet « À venir » : avant chaque course, tente de deviner le Top 3.')}
                         >
                             <TabsTrigger value="upcoming" className="flex-1">
                                 <Text>À venir</Text>
@@ -222,7 +223,7 @@ export default function PronosticsScreen() {
                             tourKey="pronostics"
                             shape="rectangle"
                             style={{ flex: 1 }}
-                            text={tourStep(2, 2, 'Ton historique 📊', 'Onglet « Historique » : tes anciens pronos et tes points de championnat.')}
+                            text={tourStep(2, 2, 'Ton historique', 'Onglet « Historique » : tes anciens pronos et tes points de championnat.')}
                         >
                             <TabsTrigger value="history" className="flex-1">
                                 <Text>Historique</Text>
@@ -245,8 +246,8 @@ export default function PronosticsScreen() {
                                 {/* Next GP Hero */}
                                 <View className="bg-zinc-900 rounded-3xl overflow-hidden mb-6 border border-white/5 shadow-2xl relative">
                                         {track ? (
-                                            <View className="absolute right-[-10px] top-[16px] opacity-80" pointerEvents="none">
-                                                <CircuitTrack points={track.points} width={160} height={160} color="white" strokeWidth={3} isAnimated={true} animatedColor="#39ff14" />
+                                            <View className="absolute right-[8px] top-[48px] opacity-80" pointerEvents="none">
+                                                <CircuitTrack points={track.points} width={120} height={120} color="white" strokeWidth={3} isAnimated={true} animatedColor="#39ff14" />
                                             </View>
                                         ) : circuitImage ? (
                                         <Image 
@@ -266,7 +267,7 @@ export default function PronosticsScreen() {
                                             </View>
                                         </View>
                                         <View>
-                                            <Text className="text-3xl font-black text-white uppercase italic leading-none mb-1">
+                                            <Text className="text-3xl font-black text-white uppercase italic leading-none mb-1" style={{ maxWidth: '62%' }} numberOfLines={1} adjustsFontSizeToFit>
                                                 {nextGP.name.split(' - ')[0]}
                                             </Text>
                                             <View className="flex-row items-center">
@@ -306,11 +307,11 @@ export default function PronosticsScreen() {
                                                     showsHorizontalScrollIndicator={false}
                                                     className="-mx-4"
                                                     contentContainerStyle={{ paddingHorizontal: 16 }}
-                                                    snapToInterval={316}
+                                                    snapToInterval={cardWidth + 16}
                                                     decelerationRate="fast"
                                                 >
                                                     {visible.map((prediction, index) => (
-                                                        <View key={prediction.id} style={{ width: 300, marginRight: index === visible.length - 1 ? 0 : 16 }}>
+                                                        <View key={prediction.id} style={{ width: cardWidth, marginRight: index === visible.length - 1 ? 0 : 16 }}>
                                                             <PredictionCard
                                                                 prediction={prediction}
                                                                 drivers={driversMap[session.id] || []}
@@ -339,7 +340,7 @@ export default function PronosticsScreen() {
                                 </View>
                                 <Text className="text-lg font-bold text-foreground mb-2 text-center">{nextMeeting ? nextMeeting.meeting_name : 'Pas d’événement détecté'}</Text>
                                 <Text className="text-muted-foreground text-center text-sm">
-                                    {nextMeeting ? 'Les pronostics de ce Grand Prix ne sont pas encore disponibles. Revenez bientôt !' : 'Le calendrier F1 est en cours de mise à jour. Revenez bientôt !'}
+                                    {nextMeeting ? 'Les pronostics de ce Grand Prix ne sont pas encore disponibles. Reviens bientôt !' : 'Le calendrier F1 est en cours de mise à jour. Reviens bientôt !'}
                                 </Text>
                             </View>
                         )}
@@ -408,7 +409,7 @@ export default function PronosticsScreen() {
                                 <Text className="text-lg font-bold text-foreground mb-2 text-center">Aucun pronostic</Text>
                                 <Text className="text-muted-foreground text-center text-sm">
                                     {historyFilter === 'ALL' 
-                                        ? "Vous n'avez pas encore fait de pronostics." 
+                                        ? "Tu n'as pas encore fait de pronostics." 
                                         : "Aucun pronostic ne correspond à ce filtre."}
                                 </Text>
                             </View>

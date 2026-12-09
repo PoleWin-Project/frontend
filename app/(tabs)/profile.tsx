@@ -143,13 +143,13 @@ export default function ProfileScreen() {
     }
 
     const handleLogout = () => Alert.alert(
-        'Déconnexion', 'Voulez-vous vraiment vous déconnecter ?',
+        'Déconnexion', 'Veux-tu vraiment te déconnecter ?',
         [{ text: 'Annuler', style: 'cancel' }, { text: 'Déconnexion', style: 'destructive', onPress: logout }]
     );
 
     const handleDeleteAccount = () => Alert.alert(
         'Supprimer le compte',
-        'Cette action est irréversible. Toutes vos données seront effacées.',
+        'Cette action est irréversible. Toutes tes données seront effacées.',
         [
             { text: 'Annuler', style: 'cancel' },
             { text: 'Supprimer', style: 'destructive', onPress: async () => {
@@ -238,7 +238,7 @@ export default function ProfileScreen() {
                             />
                         </View>
                         <Text style={styles.rankBarHint}>
-                            {rank.label === 'Légende' ? '🏆 Niveau maximum !' : `${(rank.next - points).toLocaleString()} pts avant ${
+                            {rank.label === 'Légende' ? 'Niveau maximum !' : `${(rank.next - points).toLocaleString()} pts avant ${
                                 rank.next === 500 ? 'Pilote' : rank.next === 1000 ? 'Expert' : rank.next === 2000 ? 'Champion' : 'Légende'
                             }`}
                         </Text>
@@ -352,7 +352,7 @@ export default function ProfileScreen() {
                     <Animated.View entering={FadeInDown.delay(160).springify()} style={styles.bioCard}>
                         <Text style={styles.sectionLabel}>Ma Bio</Text>
                         <Text style={styles.bioText}>
-                            {user.profile?.bio || 'Pas encore de bio. Appuie sur ✏️ pour en ajouter une.'}
+                            {user.profile?.bio || 'Pas encore de bio. Appuie sur Modifier pour en ajouter une.'}
                         </Text>
                     </Animated.View>
                 )}
@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
     garageValue: { color: '#fff', fontSize: 15, fontWeight: '800' },
     garageHint: { color: 'rgba(255,255,255,0.45)', fontSize: 11, marginTop: 2 },
     statCard: {
-        width: '30.5%', backgroundColor: '#0c0c0f',
+        flexBasis: '30%', flexGrow: 1, backgroundColor: '#0c0c0f',
         borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)',
         borderRadius: 18, padding: 14, gap: 4, alignItems: 'flex-start',
     },

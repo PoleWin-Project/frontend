@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
+import { GoogleLogo } from '@/components/ui/google-logo';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { useAuth } from '@/providers/AuthContext';
@@ -24,7 +25,6 @@ type AuthMode = 'login' | 'register';
 const CAR_IMAGE_URI =
   require('@/assets/images/auth/f1-car.png');
 
-const GOOGLE_LOGO_URI = 'https://img.clerk.com/static/google.png?width=160';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_SPECIAL_CHAR_REGEX = /[^A-Za-z0-9]/;
 
@@ -39,10 +39,10 @@ function getRegisterErrorMessage(email: string, username: string, password: stri
     return 'Pseudo requis.';
   }
   if (username.trim().length < 3) {
-    return 'Le pseudo doit contenir au moins 3 caracteres.';
+    return 'Le pseudo doit contenir au moins 3 caractères.';
   }
   if (password.length < 8) {
-    return 'Le mot de passe doit contenir au moins 8 caracteres.';
+    return 'Le mot de passe doit contenir au moins 8 caractères.';
   }
   if (!/[A-Z]/.test(password)) {
     return 'Le mot de passe doit contenir au moins une majuscule.';
@@ -54,7 +54,7 @@ function getRegisterErrorMessage(email: string, username: string, password: stri
     return 'Le mot de passe doit contenir au moins un chiffre.';
   }
   if (!PASSWORD_SPECIAL_CHAR_REGEX.test(password)) {
-    return 'Le mot de passe doit contenir au moins un caractere special (ex: !@#$%^&*).';
+    return 'Le mot de passe doit contenir au moins un caractère spécial (ex: !@#$%^&*).';
   }
   if (password !== confirmPassword) {
     return 'Les mots de passe ne correspondent pas.';
@@ -267,7 +267,7 @@ export function SignInForm() {
     });
 
     if (!result.ok) {
-      setLocalError(result.error ?? "L'inscription a echoue");
+      setLocalError(result.error ?? "L'inscription a échoué");
       return;
     }
 
@@ -276,7 +276,7 @@ export function SignInForm() {
     setUsername('');
     setPassword('');
     setConfirmPassword('');
-    setSuccessMessage('Compte cree avec succes.');
+    setSuccessMessage('Compte créé avec succès.');
   }
 
   async function onGooglePress() {
@@ -337,7 +337,7 @@ export function SignInForm() {
   return (
     <View
       className={`overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0f] shadow-xl shadow-black/50 ${isRegister ? 'p-4' : 'p-5'}`}>
-      <View pointerEvents="none" className="absolute inset-0">
+      <View pointerEvents="none" className="absolute inset-x-0 top-0 h-24 overflow-hidden" style={{ zIndex: 0 }}>
         <Animated.View
           className="absolute top-10 h-px w-28 bg-[#ef1f14]/35"
           style={{ transform: [{ translateX: speedLineForwardX }] }}
@@ -347,27 +347,27 @@ export function SignInForm() {
           style={{ transform: [{ translateX: speedLineForwardX }] }}
         />
         <Animated.View
-          className="absolute top-28 h-px w-24 bg-white/20"
+          className="absolute top-[72px] h-px w-24 bg-white/20"
           style={{ transform: [{ translateX: speedLineBackwardX }] }}
         />
         <Animated.View
-          className="absolute bottom-28 h-px w-32 bg-[#ef1f14]/30"
+          className="absolute top-[56px] h-px w-32 bg-[#ef1f14]/30"
           style={{ transform: [{ translateX: speedLineForwardX }] }}
         />
         <Animated.View
-          className="absolute bottom-16 h-px w-20 bg-white/20"
+          className="absolute top-[84px] h-px w-20 bg-white/20"
           style={{ transform: [{ translateX: speedLineBackwardX }] }}
         />
+        <View className="absolute -top-14 left-20 h-28 w-28 rounded-full bg-[#ef1f14]/20" />
+        <View className="absolute -right-12 top-8 h-32 w-32 rounded-full bg-[#ef1f14]/10" />
       </View>
-      <View className="absolute -top-14 left-20 h-28 w-28 rounded-full bg-[#ef1f14]/20" />
-      <View className="absolute -right-12 top-40 h-32 w-32 rounded-full bg-[#ef1f14]/10" />
       <ScrollView
         scrollEnabled={isRegister}
         showsVerticalScrollIndicator={false}
         bounces={false}
         nestedScrollEnabled
         keyboardShouldPersistTaps="handled"
-        style={isRegister ? { maxHeight: registerContentMaxHeight } : undefined}
+        style={[{ zIndex: 1 }, isRegister ? { maxHeight: registerContentMaxHeight } : undefined]}
         contentContainerStyle={{ paddingBottom: isRegister ? 8 : 0 }}>
         <Animated.View style={{ transform: [{ translateX: carX }] }}>
           <Image
@@ -540,11 +540,7 @@ export function SignInForm() {
                 variant="outline"
                 className="h-12 rounded-xl border border-white/70 bg-black"
                 onPress={onGooglePress}>
-                <Image
-                  source={{ uri: GOOGLE_LOGO_URI }}
-                  className="h-5 w-5"
-                  resizeMode="contain"
-                />
+                <GoogleLogo size={20} />
                 <Text className="text-base font-semibold text-white">Continuer avec Google</Text>
               </Button>
 
@@ -572,7 +568,7 @@ export function SignInForm() {
         </Pressable>
 
         <Text className={isRegister ? 'mt-4 text-center text-[10px] leading-3 text-white/60' : 'mt-6 text-center text-xs leading-4 text-white/60'}>
-          En creant un compte, tu acceptes les CGU et la Politique de Confidentialite.
+          En créant un compte, tu acceptes les CGU et la Politique de Confidentialité.
         </Text>
       </ScrollView>
     </View>

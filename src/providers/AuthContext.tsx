@@ -227,7 +227,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const updateUserProfile = React.useCallback(
     async (data: UpdateProfileInput) => {
-      if (!state.accessToken) return { ok: false, error: 'Non authentiqué' };
+      if (!state.accessToken) return { ok: false, error: 'Non authentifié' };
       setState((s) => ({ ...s, isLoading: true, error: null }));
       
       const result = await apiUpdateUserProfile(data, state.accessToken);
@@ -258,7 +258,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [state.accessToken]);
 
   const deleteAccount = React.useCallback(async () => {
-    if (!state.accessToken) return { ok: false, error: 'Non authentiqué' };
+    if (!state.accessToken) return { ok: false, error: 'Non authentifié' };
     setState((s) => ({ ...s, isLoading: true, error: null }));
     
     const { deleteUserAccount } = await import('@/lib/api/users');

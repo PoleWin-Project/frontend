@@ -22,10 +22,10 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 // ─── Constants ────────────────────────────────────────────────────────────────
 const PAGE_SIZE = 20;
 
-const MEDAL: Record<number, { emoji: string; color: string; rgb: string }> = {
-    1: { emoji: '🥇', color: '#FFD700', rgb: '255,215,0' },
-    2: { emoji: '🥈', color: '#C0C0C0', rgb: '192,192,192' },
-    3: { emoji: '🥉', color: '#CD7F32', rgb: '205,127,50' },
+const MEDAL: Record<number, { color: string; rgb: string }> = {
+    1: { color: '#FFD700', rgb: '255,215,0' },
+    2: { color: '#C0C0C0', rgb: '192,192,192' },
+    3: { color: '#CD7F32', rgb: '205,127,50' },
 };
 
 // ─── Player Row ───────────────────────────────────────────────────────────────
@@ -90,7 +90,7 @@ function PlayerRow({ item, index, isMe, sort }: { item: PlayerRank; index: numbe
 
             <View style={[styles.rankBadge, medal && { backgroundColor: `rgba(${medal.rgb}, 0.15)` }]}>
                 {medal ? (
-                    <Text style={styles.medalEmoji}>{medal.emoji}</Text>
+                    <Text style={[styles.rankText, { color: medal.color }]}>{item.rank}</Text>
                 ) : (
                     <Text style={[styles.rankText, isMe && { color: '#E10600' }]}>{item.rank}</Text>
                 )}
@@ -218,7 +218,7 @@ export default function PlayerLeaderboardScreen() {
                     <Users size={32} color="#fff" />
                 </View>
                 <Text style={styles.emptyText}>Aucun pilote trouvé</Text>
-                <Text style={styles.emptySubText}>Vérifiez l'orthographe</Text>
+                <Text style={styles.emptySubText}>Vérifie l'orthographe</Text>
             </Animated.View>
         ) : null
         , [loading]);
@@ -337,7 +337,7 @@ export default function PlayerLeaderboardScreen() {
                         />
                         <PilotAvatar appearance={myRank.cosmetics ?? user?.cosmetics} size={44} label={user?.username ?? 'Mon avatar'} />
                         <View style={styles.myRankLeft}>
-                            <Text style={styles.myRankLabel}>Votre Position</Text>
+                            <Text style={styles.myRankLabel}>Ta Position</Text>
                             <Text style={styles.myRankUsername}>{user?.username ?? myRank.username}</Text>
                         </View>
                         <View style={styles.myRankRight}>
@@ -424,7 +424,6 @@ const styles = StyleSheet.create({
         marginRight: 12
     },
     rankText: { color: 'rgba(255,255,255,0.7)', fontWeight: '800', fontSize: 15 },
-    medalEmoji: { fontSize: 22 },
 
     rowInfo: { flex: 1, justifyContent: 'center', marginLeft: 10, marginRight: 8 },
     rowUsername: { color: '#fff', fontWeight: '700', fontSize: 16, marginBottom: 2 },

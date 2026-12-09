@@ -31,7 +31,7 @@ export function NewsCard({ article }: NewsCardProps) {
 
     return (
         <TouchableOpacity onPress={handlePress} activeOpacity={0.8}>
-            <Card className="mb-4 overflow-hidden rounded-xl border border-border bg-card">
+            <Card className="mb-4 overflow-hidden rounded-xl border border-border bg-card py-0">
                 {article.image_url ? (
                     <Image
                         source={{ uri: article.image_url }}

@@ -15,7 +15,7 @@ const IS_ANDROID = Platform.OS === 'android';
 
 const RED = '#E10600';
 const HALO_PAD = 6; // marge du halo autour de l'élément ciblé
-const AVATAR_SIZE = 76;
+const AVATAR_SIZE = 60;
 const AVATAR_RESERVE = 60; // largeur réservée à l'avatar à droite de la bulle
 
 interface HaloRect { left: number; top: number; width: number; height: number }
@@ -142,7 +142,7 @@ export function PoleWinTooltip({
             handleNext?.();
         }
     };
-    const primaryLabel = isLast ? "C'est parti 🏁" : 'Suivant';
+    const primaryLabel = isLast ? "C'est parti" : 'Suivant';
 
     return (
         <Animated.View ref={rowRef} style={[styles.row, { opacity, transform: [{ translateY }] }]}>
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     avatar: {
         position: 'absolute',
         right: 0,
-        bottom: -14,
+        bottom: 0,
         width: AVATAR_SIZE,
         height: AVATAR_SIZE,
         zIndex: 10,
