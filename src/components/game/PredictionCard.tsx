@@ -318,6 +318,7 @@ export function PredictionCard({ prediction, initialPronostic, drivers, onRefres
                             <HelpCircle size={16} color="#9ca3af" />
                         </TouchableOpacity>
                         <Button
+                            testID="prono-open"
                             onPress={() => !isLocked && setPickerVisible(true)}
                             disabled={isLocked}
                             className="w-full bg-foreground h-10"
@@ -390,6 +391,7 @@ export function PredictionCard({ prediction, initialPronostic, drivers, onRefres
                                             return (
                                                 <TouchableOpacity
                                                     key={driver.driver_number}
+                                                    testID={`prono-driver-${driver.name_acronym}`}
                                                     onPress={() => handleDriverSelect(driver)}
                                                     className={`w-[48%] p-3 rounded-xl border flex-row items-center ${isSelected
                                                             ? 'border-primary bg-primary/10'
@@ -437,6 +439,7 @@ export function PredictionCard({ prediction, initialPronostic, drivers, onRefres
                         </View>
 
                         <Button
+                            testID="prono-submit"
                             onPress={handleSubmit}
                             disabled={!currentValue() || loading}
                             className="w-full bg-primary h-14 rounded-2xl"

@@ -1,0 +1,66 @@
+# Parcours principal : connexion, faire un prono, voir le classement.
+#
+# Prérequis :
+#  - l'app de dev installée sur le simulateur ou l'émulateur, Metro lancé (npm run dev) ;
+#  - le back lancé, avec un Grand Prix dont les pronos sont ouverts ;
+#  - un compte de test sur ce back (faux joueur, jamais un vrai compte).
+#
+# Lancement (les identifiants ne sont jamais écrits dans le dépôt) :
+#   maestro test -e EMAIL=pilote@exemple.test -e PASSWORD='...' .maestro/
+appId: com.polewin.app
+name: Connexion, prono et classement
+---
+- launchApp:
+    clearState: true
+
+# Le tour guidé s'ouvre au premier lancement : on le passe.
+- runFlow:
+    when:
+      visible: Passer le tutoriel
+    commands:
+      - tapOn: Passer le tutoriel
+
+# 1. Connexion
+- openLink: polewin://sign-in
+- tapOn: Email ou pseudo
+- inputText: ${EMAIL}
+- tapOn: Mot de passe
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn: Se connecter
+- extendedWaitUntil:
+    visible: Pronos
+    timeout: 15000
+
+# 2. Faire un prono sur la première prédiction ouverte
+- tapOn: Pronos
+- runFlow:
+    when:
+      visible: Passer le tutoriel
+    commands:
+      - tapOn: Passer le tutoriel
+- extendedWaitUntil:
+    visible: Sessions à venir
+    timeout: 15000
+- tapOn:
+    id: prono-open
+    index: 0
+- tapOn:
+    id: prono-driver-.*
+    index: 0
+- tapOn:
+    id: prono-submit
+- extendedWaitUntil:
+    visible: Ton pronostic
+    timeout: 10000
+
+# 3. Voir le classement
+- tapOn: Classement
+- runFlow:
+    when:
+      visible: Passer le tutoriel
+    commands:
+      - tapOn: Passer le tutoriel
+- extendedWaitUntil:
+    visible: Mes Écuries
+    timeout: 15000
