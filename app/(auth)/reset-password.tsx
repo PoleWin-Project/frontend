@@ -18,7 +18,7 @@ const PASSWORD_SPECIAL_CHAR_REGEX = /[^A-Za-z0-9]/;
 
 function validatePassword(password: string, confirmPassword: string) {
   if (password.length < 8) {
-    return 'Le mot de passe doit contenir au moins 8 caracteres.';
+    return 'Le mot de passe doit contenir au moins 8 caractères.';
   }
   if (!/[A-Z]/.test(password)) {
     return 'Le mot de passe doit contenir au moins une majuscule.';
@@ -30,7 +30,7 @@ function validatePassword(password: string, confirmPassword: string) {
     return 'Le mot de passe doit contenir au moins un chiffre.';
   }
   if (!PASSWORD_SPECIAL_CHAR_REGEX.test(password)) {
-    return 'Le mot de passe doit contenir au moins un caractere special (ex: !@#$%^&*).';
+    return 'Le mot de passe doit contenir au moins un caractère spécial (ex: !@#$%^&*).';
   }
   if (password !== confirmPassword) {
     return 'Les mots de passe ne correspondent pas.';

@@ -272,7 +272,7 @@ export function SignUpForm({ onSuccess, onSignInPress }: SignUpFormProps) {
           onPress={onSubmit}
           disabled={isLoading}>
           <Text className="text-lg font-bold uppercase text-white">
-            {isLoading ? 'Inscription...' : 'S&apos;inscrire'}
+            {isLoading ? 'Inscription...' : "S'inscrire"}
           </Text>
           <Icon as={RefreshCcw} size={18} className="text-white" />
         </Button>
@@ -311,7 +311,7 @@ export function SignUpForm({ onSuccess, onSignInPress }: SignUpFormProps) {
       )}
 
       <Text className="mt-5 text-center text-sm leading-5 text-white/60">
-        En creant un compte, tu acceptes les CGU et la Politique de Confidentialite.
+        En créant un compte, tu acceptes les CGU et la Politique de Confidentialité.
       </Text>
     </View>
   );

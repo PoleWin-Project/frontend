@@ -39,10 +39,10 @@ function getRegisterErrorMessage(email: string, username: string, password: stri
     return 'Pseudo requis.';
   }
   if (username.trim().length < 3) {
-    return 'Le pseudo doit contenir au moins 3 caracteres.';
+    return 'Le pseudo doit contenir au moins 3 caractères.';
   }
   if (password.length < 8) {
-    return 'Le mot de passe doit contenir au moins 8 caracteres.';
+    return 'Le mot de passe doit contenir au moins 8 caractères.';
   }
   if (!/[A-Z]/.test(password)) {
     return 'Le mot de passe doit contenir au moins une majuscule.';
@@ -54,7 +54,7 @@ function getRegisterErrorMessage(email: string, username: string, password: stri
     return 'Le mot de passe doit contenir au moins un chiffre.';
   }
   if (!PASSWORD_SPECIAL_CHAR_REGEX.test(password)) {
-    return 'Le mot de passe doit contenir au moins un caractere special (ex: !@#$%^&*).';
+    return 'Le mot de passe doit contenir au moins un caractère spécial (ex: !@#$%^&*).';
   }
   if (password !== confirmPassword) {
     return 'Les mots de passe ne correspondent pas.';
@@ -267,7 +267,7 @@ export function SignInForm() {
     });
 
     if (!result.ok) {
-      setLocalError(result.error ?? "L'inscription a echoue");
+      setLocalError(result.error ?? "L'inscription a échoué");
       return;
     }
 
@@ -276,7 +276,7 @@ export function SignInForm() {
     setUsername('');
     setPassword('');
     setConfirmPassword('');
-    setSuccessMessage('Compte cree avec succes.');
+    setSuccessMessage('Compte créé avec succès.');
   }
 
   async function onGooglePress() {
@@ -572,7 +572,7 @@ export function SignInForm() {
         </Pressable>
 
         <Text className={isRegister ? 'mt-4 text-center text-[10px] leading-3 text-white/60' : 'mt-6 text-center text-xs leading-4 text-white/60'}>
-          En creant un compte, tu acceptes les CGU et la Politique de Confidentialite.
+          En créant un compte, tu acceptes les CGU et la Politique de Confidentialité.
         </Text>
       </ScrollView>
     </View>

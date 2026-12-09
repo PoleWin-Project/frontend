@@ -92,12 +92,12 @@ export async function login(
         return { ok: false, error: 'Email/pseudo ou mot de passe incorrect.' };
       }
       if (res.status === 429) {
-        return { ok: false, error: 'Trop de tentatives. Reessaie dans quelques minutes.' };
+        return { ok: false, error: 'Trop de tentatives. Réessaie dans quelques minutes.' };
       }
       if (res.status >= 500) {
-        return { ok: false, error: 'Serveur indisponible. Reessaie plus tard.' };
+        return { ok: false, error: 'Serveur indisponible. Réessaie plus tard.' };
       }
-      return { ok: false, error: 'Connexion impossible. Verifie tes informations puis reessaie.' };
+      return { ok: false, error: 'Connexion impossible. Vérifie tes informations puis réessaie.' };
     }
 
     if (data.status === 'error') {
@@ -105,7 +105,7 @@ export async function login(
       if (backendMessage.includes('invalid credentials')) {
         return { ok: false, error: 'Email/pseudo ou mot de passe incorrect.' };
       }
-      return { ok: false, error: 'Connexion impossible. Reessaie.' };
+      return { ok: false, error: 'Connexion impossible. Réessaie.' };
     }
 
     return {
@@ -119,7 +119,7 @@ export async function login(
   } catch (e: unknown) {
     const raw = e instanceof Error ? e.message.toLowerCase() : '';
     if (raw.includes('network request failed') || raw.includes('failed to fetch')) {
-      return { ok: false, error: "Erreur reseau. Verifie le Wi-Fi et l'adresse de l'API." };
+      return { ok: false, error: "Erreur réseau. Vérifie le Wi-Fi et l'adresse de l'API." };
     }
     return { ok: false, error: 'Une erreur inattendue est survenue pendant la connexion.' };
   }
@@ -140,7 +140,7 @@ export async function loginWithGoogle(
     const data = await res.json();
 
     if (!res.ok) {
-      return { ok: false, error: data.message || 'Echec de la connexion Google.' };
+      return { ok: false, error: data.message || 'Échec de la connexion Google.' };
     }
 
     return {
@@ -173,7 +173,7 @@ export async function loginWithApple(
     const data = await res.json();
 
     if (!res.ok) {
-      return { ok: false, error: data.message || 'Echec de la connexion Apple.' };
+      return { ok: false, error: data.message || 'Échec de la connexion Apple.' };
     }
 
     return {
@@ -219,7 +219,7 @@ export async function register(
       },
     };
   } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : 'Erreur reseau';
+    const msg = e instanceof Error ? e.message : 'Erreur réseau';
     return { ok: false, error: msg };
   }
 }
@@ -272,7 +272,7 @@ export async function fetchCurrentUser(accessToken: string): Promise<{ ok: true;
     const data = await res.json();
 
     if (!res.ok) {
-      return { ok: false, error: data.message || 'Impossible de recuperer le profil' };
+      return { ok: false, error: data.message || 'Impossible de récupérer le profil' };
     }
 
     return {
@@ -280,7 +280,7 @@ export async function fetchCurrentUser(accessToken: string): Promise<{ ok: true;
       user: data.user,
     };
   } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : 'Erreur reseau';
+    const msg = e instanceof Error ? e.message : 'Erreur réseau';
     return { ok: false, error: msg };
   }
 }
