@@ -23,7 +23,7 @@ function CardHeader({ className, ...props }: ViewProps & React.RefAttributes<Rea
 function CardTitle({
   className,
   ...props
-}: React.ComponentProps<typeof Text> & React.RefAttributes<Text>) {
+}: React.ComponentProps<typeof Text> & React.RefAttributes<React.ComponentRef<typeof Text>>) {
   return (
     <Text
       role="heading"
@@ -37,7 +37,7 @@ function CardTitle({
 function CardDescription({
   className,
   ...props
-}: React.ComponentProps<typeof Text> & React.RefAttributes<Text>) {
+}: React.ComponentProps<typeof Text> & React.RefAttributes<React.ComponentRef<typeof Text>>) {
   return <Text className={cn('text-muted-foreground text-sm', className)} {...props} />;
 }
 
