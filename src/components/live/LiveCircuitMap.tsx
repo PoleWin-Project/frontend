@@ -143,7 +143,7 @@ function useSmoothLocations(target: Location[], tweenMs: number, enabled: boolea
         return () => {
             if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- display est le point de départ de l'animation, l'ajouter la relancerait à chaque frame
     }, [target, tweenMs, enabled]);
 
     return display;

@@ -451,7 +451,7 @@ export default function ReactionTestScreen() {
 
   useEffect(() => {
     return () => { clearTimer(); stopRipples(); stopPulse(); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- nettoyage au démontage seulement ; ces fonctions changent à chaque rendu
   }, []);
 
   // ─── Derived ─────────────────────────────────────────────────────────────
