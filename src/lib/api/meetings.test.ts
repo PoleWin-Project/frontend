@@ -1,4 +1,8 @@
-import { rewardFor, rewardRange, type Prediction } from '@/lib/api/meetings';
+import { http, HttpResponse } from 'msw';
+import { setupServer } from 'msw/native';
+
+import { ApiError, placePronostic, rewardFor, rewardRange, type Prediction } from '@/lib/api/meetings';
+import { API_URL } from '@/lib/config';
 
 function prediction(type: string, options: [string, number][]): Prediction {
   return {
@@ -43,5 +47,50 @@ describe('rewardRange', () => {
 
   it('renvoie null sans option de récompense', () => {
     expect(rewardRange(prediction('WINNER', []))).toBeNull();
+  });
+});
+
+describe('placePronostic', () => {
+  const url = `${API_URL}/predictions/12/pronostic`;
+  const server = setupServer();
+
+  beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+  afterEach(() => server.resetHandlers());
+  afterAll(() => server.close());
+
+  it('envoie le choix du joueur et renvoie le prono enregistré', async () => {
+    let body: unknown;
+    server.use(
+      http.post(url, async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json({ pronostic: { id: 1, predictionId: 12, status: 'pending' } });
+      }),
+    );
+
+    const prono = await placePronostic(12, 'VER');
+
+    expect(body).toEqual({ value: 'VER' });
+    expect(prono).toEqual({ id: 1, predictionId: 12, status: 'pending' });
+  });
+
+  it('remonte le message du back quand le prono est refusé', async () => {
+    server.use(
+      http.post(url, () =>
+        HttpResponse.json({ status: 'error', message: 'Pronostics fermés', code: 'PREDICTION_CLOSED' }, { status: 409 }),
+      ),
+    );
+
+    await expect(placePronostic(12, 'VER')).rejects.toMatchObject({
+      status: 409,
+      message: 'Pronostics fermés',
+      code: 'PREDICTION_CLOSED',
+    });
+  });
+
+  it('donne un message générique si le back ne répond pas en JSON', async () => {
+    server.use(http.post(url, () => new HttpResponse('Bad gateway', { status: 502 })));
+
+    await expect(placePronostic(12, 'VER')).rejects.toBeInstanceOf(ApiError);
+    await expect(placePronostic(12, 'VER')).rejects.toMatchObject({ status: 502, message: 'Erreur inattendue' });
   });
 });
