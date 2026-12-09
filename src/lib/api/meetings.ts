@@ -231,7 +231,7 @@ export interface Pronostic {
 }
 
 export interface CurrentWeekendSession extends RaceSession {
-    predictions: Array<Prediction & { pronostic: Pronostic | null }>;
+    predictions: (Prediction & { pronostic: Pronostic | null })[];
 }
 
 export interface CurrentWeekend {
